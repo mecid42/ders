@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akademik Takip Sistemi</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#08090f;
+  --s1:#0d0e18;
+  --s2:#13152200;
+  --s3:#181a28;
+  --s4:#1e2133;
+  --b1:#222540;
+
+/* ── LOGIN ── */
+.login-wrap{
+  position:fixed;inset:0;z-index:9000;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;
+}
+.login-wrap.hidden{display:none}
+
+.login-card{
+  width:380px;max-width:90vw;
+  background:var(--s1);
+  border:1px solid var(--b1);
+  border-radius:18px;
+  padding:40px 36px;
+  position:relative;
+  overflow:hidden;
+}
+.login-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1.5px;
+  background:linear-gradient(90deg,var(--accent),transparent);
+}
+.login-brand{
+  display:flex;align-items:center;gap:11px;margin-bottom:32px;
+}
+.login-box{
+  width:36px;height:36px;border-radius:9px;background:var(--accent);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.login-box svg{width:18px;height:18px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.login-title{font-family:var(--mono);font-size:15px;font-weight:800;color:var(--t1)}
+.login-sub{font-size:11px;color:var(--t3);margin-top:1px}
+
+.login-heading{font-family:var(--mono);font-size:22px;font-weight:800;color:var(--t1);margin-bottom:6px}
+.login-desc{font-size:13px;color:var(--t2);margin-bottom:28px;line-height:1.6}
+
+.login-field{margin-bottom:16px}
+.login-label{font-size:10.5px;font-family:var(--mono);font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;display:block;margin-bottom:6px}
+.login-input{
+  width:100%;background:var(--s3);border:1px solid var(--b1);
+  border-radius:var(--rad);color:var(--t1);padding:11px 14px;
+  font-family:var(--sans);font-size:14px;outline:none;
+  transition:border-color .15s;
+}
+.login-input:focus{border-color:var(--accent)}
+.login-input::placeholder{color:var(--t3)}
+
+.login-btn{
+  width:100%;padding:12px;border-radius:var(--rad);border:none;
+  background:var(--accent);color:white;cursor:pointer;
+  font-family:var(--sans);font-size:14px;font-weight:700;
+  transition:all .15s;margin-top:6px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.login-btn:hover{background:var(--accent2);transform:translateY(-1px);box-shadow:0 6px 20px rgba(91,115,245,.35)}
+
+.login-err{
+  background:rgba(232,93,110,.09);border:1px solid rgba(232,93,110,.22);
+  border-radius:8px;padding:10px 14px;font-size:12.5px;color:var(--red);
+  margin-bottom:14px;display:none;
+}
+.login-err.show{display:block}
+
+.login-footer{margin-top:20px;font-size:11px;color:var(--t3);text-align:center;font-family:var(--mono)}
+
+/* dots bg on login */
+.login-wrap::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(91,115,245,0.07) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.login-card{position:relative;z-index:1}
+  --b2:#2c3055;
+  --accent:#5b73f5;
+  --accent2:#7b8fff;
+  --red:#e85d6e;
+  --green:#34c97b;
+  --amber:#f0a832;
+  --t1:#e4e7f8;
+  --t2:#7880aa;
+  --t3:#3e4468;
+  --mono:'Syne',sans-serif;
+  --sans:'Outfit',sans-serif;
+  --rad:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--t1);font-family:var(--sans);min-height:100vh;overflow-x:hidden}
+
+/* subtle dot grid */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(91,115,245,0.07) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+
+/* ── SIDEBAR ─────────────────────────────── */
+.sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:232px;
+  background:var(--s1);border-right:1px solid var(--b1);
+  display:flex;flex-direction:column;z-index:200;
+}
+.logo-row{
+  padding:26px 18px 22px;border-bottom:1px solid var(--b1);
+  display:flex;align-items:center;gap:11px;
+}
+.logo-box{
+  width:32px;height:32px;border-radius:8px;background:var(--accent);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.logo-box svg{width:16px;height:16px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.logo-name{font-family:var(--mono);font-size:13.5px;font-weight:800;color:var(--t1);letter-spacing:-0.2px;line-height:1.2}
+.logo-sub{font-size:10.5px;color:var(--t3);margin-top:1px}
+
+.nav{flex:1;padding:18px 10px;overflow-y:auto}
+.nav-sec{margin-bottom:26px}
+.nav-sec-lbl{font-size:9.5px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:2.5px;padding:0 8px;margin-bottom:5px}
+.ni{
+  width:100%;padding:9px 10px;background:transparent;border:none;border-radius:var(--rad);
+  color:var(--t2);font-family:var(--sans);font-size:13.5px;font-weight:500;
+  text-align:left;cursor:pointer;display:flex;align-items:center;gap:9px;
+  transition:all .12s;margin-bottom:1px;
+}
+.ni:hover{background:var(--s3);color:var(--t1)}
+.ni.on{background:rgba(91,115,245,.13);color:var(--accent)}
+.ni svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ni-lbl{flex:1}
+.ni-badge{
+  font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:20px;
+  background:rgba(91,115,245,.15);color:var(--accent);border:1px solid rgba(91,115,245,.25);
+}
+
+.sb-foot{padding:14px 18px;border-top:1px solid var(--b1);display:flex;align-items:center;gap:10px}
+.sb-av{width:28px;height:28px;border-radius:7px;background:var(--s4);border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--accent);flex-shrink:0}
+.sb-name{font-size:12px;color:var(--t2);font-weight:500}
+.sb-id{font-family:var(--mono);font-size:10px;color:var(--t3)}
+.sb-online{width:6px;height:6px;border-radius:50%;background:var(--green);margin-left:auto;animation:pulse 2.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ── MAIN ────────────────────────────────── */
+.main{margin-left:232px;min-height:100vh;position:relative;z-index:1}
+
+.topbar{
+  height:58px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 30px;border-bottom:1px solid var(--b1);
+  background:rgba(8,9,15,.92);backdrop-filter:blur(14px);
+  position:sticky;top:0;z-index:100;
+}
+.tb-title{font-family:var(--mono);font-size:14.5px;font-weight:700;color:var(--t1)}
+.tb-right{display:flex;align-items:center;gap:10px}
+.date-chip{padding:4px 12px;border-radius:20px;font-size:11px;font-family:var(--mono);background:var(--s3);color:var(--t2);border:1px solid var(--b1)}
+
+.btn{padding:8px 18px;border-radius:var(--rad);border:none;cursor:pointer;font-family:var(--sans);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;transition:all .12s;white-space:nowrap}
+.btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.btn-p{background:var(--accent);color:#fff}
+.btn-p:hover{background:var(--accent2);transform:translateY(-1px);box-shadow:0 4px 16px rgba(91,115,245,.35)}
+.btn-g{background:var(--s3);color:var(--t2);border:1px solid var(--b1)}
+.btn-g:hover{color:var(--t1);border-color:var(--b2)}
+.btn-d{background:rgba(232,93,110,.09);color:var(--red);border:1px solid rgba(232,93,110,.22)}
+.btn-d:hover{background:rgba(232,93,110,.16)}
+.btn-sm{padding:5px 11px;font-size:12px;border-radius:7px}
+
+.content{padding:30px}
+.page{display:none}.page.on{display:block;animation:fu .2s ease}
+@keyframes fu{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── LAYOUT GRIDS ────────────────────────── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mb16{margin-bottom:16px}.mb24{margin-bottom:24px}.mb8{margin-bottom:8px}
+
+/* ── CARD ────────────────────────────────── */
+.card{background:var(--s1);border:1px solid var(--b1);border-radius:14px;padding:22px}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.ct{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1.8px}
+
+/* ── KPI CARDS ───────────────────────────── */
+.kpi{background:var(--s1);border:1px solid var(--b1);border-radius:14px;padding:20px;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px}
+.kpi.k-blue::before{background:linear-gradient(90deg,var(--accent),transparent)}
+.kpi.k-green::before{background:linear-gradient(90deg,var(--green),transparent)}
+.kpi.k-red::before{background:linear-gradient(90deg,var(--red),transparent)}
+.kpi.k-amber::before{background:linear-gradient(90deg,var(--amber),transparent)}
+.kl{font-size:10px;font-family:var(--mono);color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.kv{font-family:var(--mono);font-size:30px;font-weight:800;color:var(--t1);line-height:1}
+.ks{font-size:11.5px;color:var(--t2);margin-top:6px}
+
+/* ── PROGRESS BAR ────────────────────────── */
+.bar{height:5px;background:var(--s4);border-radius:3px;overflow:hidden;margin-top:8px}
+.bar-f{height:100%;border-radius:3px;transition:width .5s ease}
+.bar-f.g{background:var(--green)}.bar-f.a{background:var(--amber)}.bar-f.r{background:var(--red)}
+
+/* ── COURSE ROWS ─────────────────────────── */
+.citem{
+  background:var(--s3);border:1px solid var(--b1);border-radius:var(--rad);
+  padding:18px 20px;margin-bottom:10px;
+  display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;
+  transition:border-color .15s;
+}
+.citem:hover{border-color:var(--b2)}
+.cn{font-weight:600;font-size:14.5px;color:var(--t1);margin-bottom:3px}
+.cc{font-family:var(--mono);font-size:10.5px;color:var(--accent)}
+.cmeta{display:flex;gap:20px;margin-top:8px;flex-wrap:wrap}
+.cmeta span{font-size:11.5px;color:var(--t2);display:flex;align-items:center;gap:5px}
+.cmeta svg{width:11px;height:11px;stroke:var(--t3);fill:none;stroke-width:2;stroke-linecap:round}
+.cright{display:flex;flex-direction:column;gap:7px;align-items:flex-end}
+
+/* ── TAG ─────────────────────────────────── */
+.tag{display:inline-block;padding:3px 9px;border-radius:5px;font-size:10.5px;font-family:var(--mono);font-weight:700}
+.tag-z{background:rgba(91,115,245,.1);color:var(--accent);border:1px solid rgba(91,115,245,.2)}
+.tag-s{background:rgba(240,168,50,.1);color:var(--amber);border:1px solid rgba(240,168,50,.2)}
+
+/* ── RISK BADGE ──────────────────────────── */
+.risk{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11px;font-family:var(--mono);font-weight:600}
+.risk svg{width:10px;height:10px;fill:currentColor;stroke:none}
+.risk-ok{background:rgba(52,201,123,.1);color:var(--green);border:1px solid rgba(52,201,123,.2)}
+.risk-warn{background:rgba(240,168,50,.1);color:var(--amber);border:1px solid rgba(240,168,50,.2)}
+.risk-bad{background:rgba(232,93,110,.1);color:var(--red);border:1px solid rgba(232,93,110,.2)}
+
+/* ── GRADE PILL ──────────────────────────── */
+.gp{display:inline-block;padding:3px 10px;border-radius:20px;font-family:var(--mono);font-size:11.5px;font-weight:700}
+.gp-A{background:rgba(52,201,123,.12);color:var(--green)}
+.gp-B{background:rgba(91,115,245,.12);color:var(--accent2)}
+.gp-C{background:rgba(240,168,50,.12);color:var(--amber)}
+.gp-F{background:rgba(232,93,110,.12);color:var(--red)}
+.gp-N{background:var(--s4);color:var(--t3)}
+
+/* ── ATTENDANCE LOG ──────────────────────── */
+.alog{max-height:420px;overflow-y:auto}
+.arow{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 16px;border-bottom:1px solid var(--b1);transition:background .1s;
+}
+.arow:hover{background:var(--s3)}
+.arow:last-child{border-bottom:none}
+.adot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.adot.went{background:var(--green);box-shadow:0 0 5px rgba(52,201,123,.5)}
+.adot.miss{background:var(--red);box-shadow:0 0 5px rgba(232,93,110,.4)}
+.adate{font-family:var(--mono);font-size:11.5px;color:var(--t2);min-width:110px}
+.astatus{font-size:13px;font-weight:600;min-width:70px}
+.astatus.went{color:var(--green)}.astatus.miss{color:var(--red)}
+.acourse{font-family:var(--mono);font-size:10.5px;padding:3px 8px;border-radius:5px;background:rgba(91,115,245,.1);color:var(--accent);border:1px solid rgba(91,115,245,.15);flex-shrink:0;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.anote{flex:1;font-size:12px;color:var(--t3);font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aactions{display:flex;gap:5px;flex-shrink:0}
+
+/* ── INPUT / SELECT ──────────────────────── */
+.inp{
+  background:var(--s3);border:1px solid var(--b1);border-radius:var(--rad);
+  color:var(--t1);padding:9px 13px;font-family:var(--sans);font-size:13.5px;
+  outline:none;transition:border-color .12s;width:100%;
+}
+.inp:focus{border-color:var(--accent)}
+.inp option{background:var(--s3)}
+
+/* ── TOGGLE ──────────────────────────────── */
+.toggle{display:flex;border-radius:var(--rad);overflow:hidden;border:1px solid var(--b1)}
+.tb{
+  padding:9px 20px;background:var(--s3);border:none;color:var(--t2);
+  cursor:pointer;font-family:var(--sans);font-size:13px;font-weight:600;transition:all .12s;
+}
+.tb:first-child{border-right:1px solid var(--b1)}
+.tb.on{background:var(--accent);color:#fff}
+
+/* ── FORM ────────────────────────────────── */
+.fg{margin-bottom:14px}
+.fl{font-size:10.5px;font-family:var(--mono);color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;display:block;margin-bottom:5px;font-weight:700}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ── ADD FORM BAR ────────────────────────── */
+.add-bar{
+  background:var(--s1);border:1px solid var(--b1);border-radius:12px;
+  padding:16px 20px;display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:18px;
+}
+.add-bar .fg{margin-bottom:0}
+
+/* ── FILTER BAR ──────────────────────────── */
+.filter-bar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+
+/* ── WEEK CALENDAR ───────────────────────── */
+.week-nav{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.week-lbl{font-family:var(--mono);font-size:14px;color:var(--t1);font-weight:700}
+.wg{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.dayc{background:var(--s1);border:1px solid var(--b1);border-radius:10px;overflow:hidden;min-height:100px}
+.dayc.today{border-color:var(--accent)}
+.dayh{padding:10px 8px;border-bottom:1px solid var(--b1);background:var(--s3);text-align:center}
+.dayh .dn{font-size:9.5px;font-family:var(--mono);color:var(--t3);text-transform:uppercase;letter-spacing:1px}
+.dayh .dd{font-family:var(--mono);font-size:15px;font-weight:800;margin-top:2px;color:var(--t2)}
+.dayc.today .dd{color:var(--accent)}
+.daye{padding:7px}
+.devent{padding:5px 7px;border-radius:6px;margin-bottom:3px;font-size:10.5px;font-weight:600;cursor:default;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.devent.went{background:rgba(52,201,123,.13);color:var(--green);border-left:2px solid var(--green)}
+.devent.miss{background:rgba(232,93,110,.11);color:var(--red);border-left:2px solid var(--red)}
+
+/* ── GRADES TABLE ────────────────────────── */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{padding:11px 16px;text-align:left;font-family:var(--mono);font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;border-bottom:1px solid var(--b1);white-space:nowrap;font-weight:700}
+td{padding:13px 16px;border-bottom:1px solid var(--b1);font-size:13.5px;color:var(--t1)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(91,115,245,.04)}
+
+/* ── ABSENCE CARD ────────────────────────── */
+.ab-card{background:var(--s1);border:1px solid var(--b1);border-radius:12px;padding:18px 20px;margin-bottom:10px}
+.ab-name{font-weight:600;font-size:14px;margin-bottom:10px}
+.ab-row{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:10px}
+.ab-item{font-size:12px;color:var(--t2)}
+.ab-item strong{font-family:var(--mono);color:var(--t1);font-size:13px}
+
+/* ── MINI CHART ──────────────────────────── */
+.mchart{display:flex;align-items:flex-end;gap:5px}
+.mbar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.mbar-val{font-size:9px;color:var(--t2);font-family:var(--mono)}
+.mbar{width:100%;border-radius:3px 3px 0 0;min-height:3px}
+.mbar-lbl{font-size:8.5px;color:var(--t3);font-family:var(--mono);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* ── DIVIDER ─────────────────────────────── */
+.divider{height:1px;background:var(--b1);margin:20px 0}
+
+/* ── MODAL ───────────────────────────────── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(5px);z-index:500;display:none;align-items:center;justify-content:center}
+.overlay.open{display:flex}
+.modal{background:var(--s1);border:1px solid var(--b2);border-radius:16px;padding:26px;width:520px;max-width:90vw;max-height:88vh;overflow-y:auto;position:relative}
+.mtitle{font-family:var(--mono);font-size:14px;font-weight:800;margin-bottom:22px;color:var(--t1)}
+.mclose{position:absolute;top:14px;right:14px;background:var(--s3);border:1px solid var(--b1);border-radius:6px;color:var(--t2);width:26px;height:26px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;line-height:1}
+.mclose:hover{color:var(--t1)}
+
+/* ── GRADE INPUT PREVIEW ─────────────────── */
+.grade-preview{background:var(--s3);border:1px solid var(--b1);border-radius:8px;padding:14px;margin-bottom:14px;font-family:var(--mono);font-size:12.5px;color:var(--t2);line-height:1.8}
+.grade-preview strong{color:var(--t1)}
+.grade-preview .big{font-size:20px;font-weight:800;color:var(--accent2)}
+
+/* ── CONFIRM BOX ─────────────────────────── */
+.confirm-box{background:rgba(232,93,110,.07);border:1px solid rgba(232,93,110,.2);border-radius:8px;padding:14px;margin-bottom:16px;font-size:13px;color:var(--t2)}
+.confirm-box strong{color:var(--red)}
+
+/* ── EMPTY STATE ─────────────────────────── */
+.empty{text-align:center;padding:48px 0;color:var(--t3)}
+.empty-icon{width:40px;height:40px;stroke:var(--t3);fill:none;stroke-width:1.5;margin:0 auto 14px}
+.empty-txt{font-size:13.5px}
+
+/* ── SECTION HEADER ──────────────────────── */
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px}
+.sh-title{font-family:var(--mono);font-size:18px;font-weight:800;color:var(--t1)}
+.sh-sub{font-size:12px;color:var(--t2);margin-top:3px}
+
+/* ── SCROLLBAR ───────────────────────────── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px}
+
+/* ── TOAST ───────────────────────────────── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--s3);border:1px solid var(--b2);color:var(--t1);padding:12px 20px;border-radius:10px;font-size:13px;font-weight:600;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,.4);animation:fu .2s ease;display:flex;align-items:center;gap:8px}
+.toast-dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0}
+.toast-dot.err{background:var(--red)}
+
+/* ── INFO BANNER ─────────────────────────── */
+.info-banner{background:rgba(240,168,50,.06);border:1px solid rgba(240,168,50,.18);border-radius:10px;padding:14px 18px;font-size:12.5px;color:var(--t2);margin-bottom:18px;line-height:1.7}
+.info-banner strong{color:var(--amber)}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .sidebar{width:58px}
+  .logo-name,.logo-sub,.nav-sec-lbl,.ni-lbl,.ni-badge,.sb-name,.sb-id,.sb-foot .sb-name{display:none}
+  .main{margin-left:58px}
+  .g4,.g3{grid-template-columns:1fr 1fr}
+  .wg{grid-template-columns:repeat(4,1fr)}
+  .content{padding:16px}
+  .logo-row{padding:16px 12px}
+  .ni{justify-content:center;padding:10px}
+}
+@media(max-width:600px){
+  .g2,.g4,.g3{grid-template-columns:1fr}
+  .wg{grid-template-columns:repeat(2,1fr)}
+  .frow{grid-template-columns:1fr}
+}
+
+
+/* ═══════════════════════════════════════
+   LOGIN SCREEN — GPU CANVAS
+═══════════════════════════════════════ */
+.login-wrap{
+  position:fixed;inset:0;z-index:9000;
+  display:flex;align-items:center;justify-content:center;
+  background:#04050a;
+  overflow:hidden;
+}
+.login-wrap.hidden{display:none}
+
+#login-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;
+}
+
+.login-glass{
+  position:relative;z-index:10;
+  width:420px;max-width:90vw;
+  background:rgba(13,14,24,0.75);
+  border:1px solid rgba(91,115,245,0.18);
+  border-radius:24px;
+  padding:44px 40px;
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  box-shadow:
+    0 0 0 1px rgba(91,115,245,0.08),
+    0 32px 80px rgba(0,0,0,0.6),
+    0 0 120px rgba(91,115,245,0.08) inset;
+}
+
+.login-glass::before{
+  content:'';
+  position:absolute;top:0;left:40px;right:40px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(91,115,245,0.6),transparent);
+  border-radius:50%;
+}
+
+.login-glyph{
+  width:56px;height:56px;margin:0 auto 28px;
+  border-radius:16px;
+  background:linear-gradient(135deg,rgba(91,115,245,0.2),rgba(123,143,255,0.1));
+  border:1px solid rgba(91,115,245,0.3);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.login-glyph::after{
+  content:'';position:absolute;inset:-1px;border-radius:17px;
+  background:linear-gradient(135deg,rgba(91,115,245,0.4),transparent,rgba(123,143,255,0.2));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;padding:1px;
+}
+.login-glyph svg{width:26px;height:26px;stroke:rgba(123,143,255,0.9);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.login-system{
+  text-align:center;margin-bottom:36px;
+}
+.login-system-name{
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  color:rgba(91,115,245,0.8);text-transform:uppercase;letter-spacing:3px;
+  margin-bottom:10px;
+}
+.login-main-title{
+  font-family:var(--mono);font-size:26px;font-weight:800;color:#e4e7f8;
+  line-height:1.2;letter-spacing:-0.5px;margin-bottom:8px;
+}
+.login-main-sub{
+  font-size:12.5px;color:rgba(120,128,168,0.8);line-height:1.6;
+}
+
+.login-divider{
+  height:1px;background:linear-gradient(90deg,transparent,rgba(91,115,245,0.2),transparent);
+  margin:0 0 28px;
+}
+
+.login-field-wrap{position:relative;margin-bottom:14px}
+.login-field-lbl{
+  font-size:10px;font-family:var(--mono);font-weight:700;
+  color:rgba(91,115,245,0.6);text-transform:uppercase;letter-spacing:2px;
+  display:block;margin-bottom:7px;
+}
+.login-field-inp{
+  width:100%;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(91,115,245,0.15);
+  border-radius:12px;
+  color:#e4e7f8;
+  padding:13px 48px 13px 16px;
+  font-family:var(--sans);font-size:14px;
+  outline:none;
+  transition:border-color .2s, background .2s, box-shadow .2s;
+  letter-spacing:0.5px;
+}
+.login-field-inp:focus{
+  border-color:rgba(91,115,245,0.5);
+  background:rgba(91,115,245,0.05);
+  box-shadow:0 0 0 3px rgba(91,115,245,0.08), 0 0 20px rgba(91,115,245,0.05);
+}
+.login-field-inp::placeholder{color:rgba(91,115,245,0.25);letter-spacing:3px}
+.login-eye{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;
+  padding:4px;color:rgba(91,115,245,0.4);transition:color .15s;
+}
+.login-eye:hover{color:rgba(91,115,245,0.8)}
+.login-eye svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+
+.login-action{
+  width:100%;padding:13px 16px;
+  border-radius:12px;border:none;
+  background:linear-gradient(135deg,#5b73f5,#7b5fff);
+  color:white;cursor:pointer;
+  font-family:var(--mono);font-size:13px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;
+  transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:6px;
+  position:relative;overflow:hidden;
+}
+.login-action::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.1),transparent);
+  opacity:0;transition:opacity .2s;
+}
+.login-action:hover::before{opacity:1}
+.login-action:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(91,115,245,0.4),0 2px 8px rgba(0,0,0,0.4)}
+.login-action:active{transform:translateY(0)}
+.login-action svg{width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.login-action.loading{opacity:0.7;pointer-events:none}
+
+.login-err-msg{
+  background:rgba(232,93,110,0.08);
+  border:1px solid rgba(232,93,110,0.2);
+  border-radius:10px;padding:10px 14px;
+  font-size:12px;color:#e85d6e;
+  margin-bottom:14px;display:none;
+  font-family:var(--mono);
+  animation:shake .4s ease;
+}
+.login-err-msg.show{display:block}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px)}
+  40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(4px)}
+}
+
+.login-status{
+  margin-top:20px;display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:10.5px;font-family:var(--mono);color:rgba(61,68,104,0.8);
+}
+.login-status-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:rgba(52,201,123,0.6);
+  animation:pulse 2.5s infinite;
+}
+
+.logout-btn{
+  background:transparent;border:none;cursor:pointer;
+  font-family:var(--mono);font-size:10px;color:var(--t3);
+  display:flex;align-items:center;gap:5px;padding:4px 8px;
+  border-radius:6px;transition:color .12s;
+}
+.logout-btn:hover{color:var(--red)}
+.logout-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+
+
+/* ═══ AUTH SCREENS ═══════════════════════════════════════ */
+.auth-wrap{
+  position:fixed;inset:0;z-index:9000;
+  display:flex;align-items:center;justify-content:center;
+  background:#04050a;overflow:hidden;
+}
+.auth-wrap.hidden{display:none}
+#auth-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.auth-glass{
+  position:relative;z-index:10;
+  width:440px;max-width:92vw;
+  background:rgba(13,14,24,0.78);
+  border:1px solid rgba(91,115,245,0.18);
+  border-radius:24px;padding:40px 38px;
+  backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
+  box-shadow:0 0 0 1px rgba(91,115,245,0.07),0 32px 80px rgba(0,0,0,0.65),0 0 120px rgba(91,115,245,0.07) inset;
+}
+.auth-glass::before{
+  content:'';position:absolute;top:0;left:40px;right:40px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(91,115,245,0.55),transparent);
+}
+.auth-glyph{
+  width:52px;height:52px;margin:0 auto 24px;border-radius:15px;
+  background:linear-gradient(135deg,rgba(91,115,245,0.18),rgba(123,143,255,0.08));
+  border:1px solid rgba(91,115,245,0.28);
+  display:flex;align-items:center;justify-content:center;
+}
+.auth-glyph svg{width:24px;height:24px;stroke:rgba(123,143,255,0.85);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.auth-tabs{
+  display:flex;border-radius:10px;overflow:hidden;
+  border:1px solid rgba(91,115,245,0.12);
+  margin-bottom:28px;background:rgba(255,255,255,0.02);
+}
+.auth-tab{
+  flex:1;padding:10px;background:transparent;border:none;
+  font-family:var(--mono);font-size:12px;font-weight:700;
+  color:rgba(120,128,168,0.7);cursor:pointer;
+  text-transform:uppercase;letter-spacing:1.5px;transition:all .15s;
+}
+.auth-tab.on{background:rgba(91,115,245,0.15);color:rgba(123,143,255,0.95)}
+
+.auth-screen{display:none}.auth-screen.on{display:block}
+
+.auth-title{
+  font-family:var(--mono);font-size:20px;font-weight:800;
+  color:#e4e7f8;margin-bottom:6px;
+}
+.auth-sub{font-size:13px;color:rgba(120,128,168,0.8);margin-bottom:24px;line-height:1.6}
+
+.af{margin-bottom:14px}
+.al{font-size:10px;font-family:var(--mono);font-weight:700;color:rgba(91,115,245,0.55);
+  text-transform:uppercase;letter-spacing:2px;display:block;margin-bottom:6px}
+.ai{
+  width:100%;background:rgba(255,255,255,0.025);
+  border:1px solid rgba(91,115,245,0.13);border-radius:11px;
+  color:#e4e7f8;padding:12px 40px 12px 14px;
+  font-family:var(--sans);font-size:13.5px;outline:none;
+  transition:border-color .18s,background .18s,box-shadow .18s;
+}
+.ai:focus{border-color:rgba(91,115,245,0.45);background:rgba(91,115,245,0.04);box-shadow:0 0 0 3px rgba(91,115,245,0.07)}
+.ai::placeholder{color:rgba(91,115,245,0.2)}
+.ai-wrap{position:relative}
+.ai-eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;padding:4px;
+  color:rgba(91,115,245,0.35);transition:color .12s}
+.ai-eye:hover{color:rgba(91,115,245,0.75)}
+.ai-eye svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+
+.auth-btn{
+  width:100%;padding:12px 16px;border-radius:11px;border:none;
+  background:linear-gradient(135deg,#5b73f5,#7b5fff);
+  color:white;cursor:pointer;font-family:var(--mono);
+  font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  transition:all .18s;display:flex;align-items:center;justify-content:center;gap:9px;
+  margin-top:6px;position:relative;overflow:hidden;
+}
+.auth-btn::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.09),transparent);opacity:0;transition:opacity .18s}
+.auth-btn:hover::before{opacity:1}
+.auth-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(91,115,245,0.38)}
+.auth-btn:active{transform:translateY(0)}
+.auth-btn.loading{opacity:0.65;pointer-events:none}
+.auth-btn svg{width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+.auth-err{
+  background:rgba(232,93,110,0.07);border:1px solid rgba(232,93,110,0.2);
+  border-radius:9px;padding:9px 13px;font-size:12px;color:#e85d6e;
+  margin-bottom:13px;display:none;font-family:var(--mono);
+  animation:ashake .38s ease;
+}
+.auth-err.show{display:block}
+.auth-ok{
+  background:rgba(52,201,123,0.07);border:1px solid rgba(52,201,123,0.2);
+  border-radius:9px;padding:9px 13px;font-size:12px;color:#34c97b;
+  margin-bottom:13px;display:none;font-family:var(--mono);
+}
+.auth-ok.show{display:block}
+@keyframes ashake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+
+.auth-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(91,115,245,0.15),transparent);margin:20px 0}
+.auth-forgot{background:none;border:none;cursor:pointer;font-size:12px;
+  color:rgba(91,115,245,0.5);font-family:var(--mono);transition:color .12s;padding:0;margin-top:10px;display:block;width:100%;text-align:right}
+.auth-forgot:hover{color:rgba(123,143,255,0.8)}
+
+.auth-status{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:10px;font-family:var(--mono);color:rgba(61,68,104,0.7)}
+.auth-dot{width:5px;height:5px;border-radius:50%;background:rgba(52,201,123,0.6);animation:pulse 2.5s infinite}
+
+/* Reset password page */
+.reset-page{display:none;position:fixed;inset:0;z-index:9500;
+  background:#04050a;align-items:center;justify-content:center}
+.reset-page.show{display:flex}
+
+/* Logout btn */
+.logout-btn{background:transparent;border:none;cursor:pointer;font-family:var(--mono);
+  font-size:10px;color:var(--t3);display:flex;align-items:center;gap:5px;
+  padding:4px 8px;border-radius:6px;transition:color .12s}
+.logout-btn:hover{color:var(--red)}
+.logout-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+</style>
+</head>
+<body>
+
+<!-- ═══ AUTH WRAP ════════════════════════════════════════════ -->
+<div class="auth-wrap" id="auth-wrap">
+  <canvas id="auth-canvas"></canvas>
+  <div class="auth-glass">
+    <div class="auth-glyph">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    </div>
+
+    <!-- TABS -->
+    <div class="auth-tabs">
+      <button class="auth-tab on" id="tab-login" onclick="switchTab('login')">Giriş Yap</button>
+      <button class="auth-tab" id="tab-register" onclick="switchTab('register')">Kayıt Ol</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="auth-screen on" id="screen-login">
+      <div class="auth-title">Hoş Geldiniz</div>
+      <div class="auth-sub">Akademik takip panelinize giriş yapın.</div>
+      <div class="auth-err" id="login-err"></div>
+      <div class="af"><label class="al">E-Posta</label>
+        <input type="email" class="ai" id="l-email" placeholder="ornek@email.com" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div class="af"><label class="al">Şifre</label>
+        <div class="ai-wrap">
+          <input type="password" class="ai" id="l-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+          <button class="ai-eye" onclick="toggleVis('l-pass',this)" tabindex="-1">
+            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="auth-forgot" onclick="switchTab('forgot')">Şifremi unuttum</button>
+      <button class="auth-btn" id="login-btn" onclick="doLogin()">
+        <svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Giriş Yap
+      </button>
+      <div class="auth-status"><div class="auth-dot"></div>Güvenli bağlantı aktif</div>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="auth-screen" id="screen-register">
+      <div class="auth-title">Hesap Oluştur</div>
+      <div class="auth-sub">Akademik takip sistemine kayıt olun.</div>
+      <div class="auth-err" id="reg-err"></div>
+      <div class="auth-ok" id="reg-ok"></div>
+      <div class="af"><label class="al">Ad Soyad</label>
+        <input type="text" class="ai" id="r-name" placeholder="Adınız Soyadınız">
+      </div>
+      <div class="af"><label class="al">E-Posta</label>
+        <input type="email" class="ai" id="r-email" placeholder="ornek@email.com">
+      </div>
+      <div class="af"><label class="al">Şifre</label>
+        <div class="ai-wrap">
+          <input type="password" class="ai" id="r-pass" placeholder="En az 6 karakter">
+          <button class="ai-eye" onclick="toggleVis('r-pass',this)" tabindex="-1">
+            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="auth-btn" id="reg-btn" onclick="doRegister()">
+        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        Kayıt Ol
+      </button>
+    </div>
+
+    <!-- FORGOT -->
+    <div class="auth-screen" id="screen-forgot">
+      <div class="auth-title">Şifremi Unuttum</div>
+      <div class="auth-sub">E-postanıza şifre sıfırlama linki gönderilecek.</div>
+      <div class="auth-err" id="forgot-err"></div>
+      <div class="auth-ok" id="forgot-ok"></div>
+      <div class="af"><label class="al">E-Posta</label>
+        <input type="email" class="ai" id="f-email" placeholder="Kayıtlı e-posta adresiniz" onkeydown="if(event.key==='Enter')doForgot()">
+      </div>
+      <button class="auth-btn" id="forgot-btn" onclick="doForgot()">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Link Gönder
+      </button>
+      <div class="auth-divider"></div>
+      <button class="auth-forgot" onclick="switchTab('login')">Giriş sayfasına dön</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- RESET PASSWORD PAGE (URL: /reset-password?token=...) -->
+<div class="reset-page" id="reset-page">
+  <canvas id="auth-canvas2" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+  <div class="auth-glass" style="position:relative;z-index:10">
+    <div class="auth-glyph">
+      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <div class="auth-title">Yeni Şifre Belirle</div>
+    <div class="auth-sub">Hesabınız için yeni şifrenizi girin.</div>
+    <div class="auth-err" id="reset-err"></div>
+    <div class="auth-ok" id="reset-ok"></div>
+    <div class="af"><label class="al">Yeni Şifre</label>
+      <div class="ai-wrap">
+        <input type="password" class="ai" id="rp-pass" placeholder="En az 6 karakter">
+        <button class="ai-eye" onclick="toggleVis('rp-pass',this)" tabindex="-1">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="af"><label class="al">Şifre Tekrar</label>
+      <input type="password" class="ai" id="rp-pass2" placeholder="Şifrenizi tekrar girin" onkeydown="if(event.key==='Enter')doResetPass()">
+    </div>
+    <button class="auth-btn" id="reset-btn" onclick="doResetPass()">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      Şifremi Güncelle
+    </button>
+  </div>
+</div>
+
+<nav class="sidebar">
+  <div class="logo-row">
+    <div class="logo-box">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    </div>
+    <div>
+      <div class="logo-name">AkademikTakip</div>
+      <div class="logo-sub">2025–2026 Bahar</div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <div class="nav-sec">
+      <div class="nav-sec-lbl">Genel</div>
+      <button class="ni on" onclick="go('dashboard')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span class="ni-lbl">Dashboard</span>
+      </button>
+      <button class="ni" onclick="go('dersler')">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span class="ni-lbl">Derslerim</span>
+        <span class="ni-badge" id="nb-dersler">8</span>
+      </button>
+      <button class="ni" onclick="go('yoklama')">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        <span class="ni-lbl">Yoklama</span>
+      </button>
+      <button class="ni" onclick="go('haftalik')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span class="ni-lbl">Haftalık Görünüm</span>
+      </button>
+    </div>
+    <div class="nav-sec">
+      <div class="nav-sec-lbl">Akademik</div>
+      <button class="ni" onclick="go('notlar')">
+        <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span class="ni-lbl">Not Takibi</span>
+      </button>
+      <button class="ni" onclick="go('devamsizlik')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span class="ni-lbl">Devamsızlık Hakkı</span>
+      </button>
+      <button class="ni" onclick="go('rapor')">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span class="ni-lbl">Raporlama</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="sb-foot">
+    <div class="sb-av">ME</div>
+    <div>
+      <div class="sb-name">Öğrenci</div>
+      <div class="sb-id">ID: 150003</div>
+    </div>
+    <button class="logout-btn" onclick="doLogout()" title="Çıkış Yap">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Çıkış
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ MAIN ═══════════════════════════════════════════════════ -->
+<main class="main">
+  <div class="topbar">
+    <div class="tb-title" id="page-title">Dashboard</div>
+    <div class="tb-right">
+      <span class="date-chip" id="today-chip"></span>
+      <button class="btn btn-p btn-sm" onclick="openModal('add-att')">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Yoklama Ekle
+      </button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ─── DASHBOARD ─────────────────────── -->
+    <div id="p-dashboard" class="page on">
+      <div class="g4 mb24" id="dash-kpis"></div>
+      <div class="g2 mb24">
+        <div class="card">
+          <div class="ch"><span class="ct">Ders Devam Durumu</span></div>
+          <div id="dash-bars"></div>
+        </div>
+        <div class="card">
+          <div class="ch">
+            <span class="ct">Son Yoklamalar</span>
+            <button class="btn btn-g btn-sm" onclick="go('yoklama')">Tümü</button>
+          </div>
+          <div class="alog" id="dash-recent"></div>
+        </div>
+      </div>
+      <div id="dash-alerts"></div>
+    </div>
+
+    <!-- ─── DERSLER ──────────────────────── -->
+    <div id="p-dersler" class="page">
+      <div class="sh mb24">
+        <div>
+          <div class="sh-title">Derslerim</div>
+          <div class="sh-sub">2025–2026 Bahar Dönemi</div>
+        </div>
+        <button class="btn btn-p" onclick="openModal('add-course')">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Ders Ekle
+        </button>
+      </div>
+      <div id="courses-list"></div>
+    </div>
+
+    <!-- ─── YOKLAMA ──────────────────────── -->
+    <div id="p-yoklama" class="page">
+      <div class="sh mb16">
+        <div>
+          <div class="sh-title">Yoklama Kayıtları</div>
+          <div class="sh-sub" id="att-count-lbl"></div>
+        </div>
+      </div>
+
+      <div class="add-bar">
+        <div class="fg">
+          <label class="fl">Ders</label>
+          <select class="inp" id="att-course" style="min-width:200px"></select>
+        </div>
+        <div class="fg">
+          <label class="fl">Tarih</label>
+          <input type="date" class="inp" id="att-date">
+        </div>
+        <div class="fg">
+          <label class="fl">Durum</label>
+          <div class="toggle">
+            <button class="tb on" id="tg-g" onclick="setToggle('Gitti')">Gitti</button>
+            <button class="tb" id="tg-m" onclick="setToggle('Gitmedi')">Gitmedi</button>
+          </div>
+        </div>
+        <div class="fg" style="flex:1;min-width:150px">
+          <label class="fl">Not (opsiyonel)</label>
+          <input type="text" class="inp" id="att-note" placeholder="Açıklama…">
+        </div>
+        <button class="btn btn-p" onclick="addAtt()">Kaydet</button>
+      </div>
+
+      <div class="filter-bar">
+        <select class="inp" id="fc-course" onchange="renderAttLog()" style="width:auto">
+          <option value="">Tüm Dersler</option>
+        </select>
+        <select class="inp" id="fc-status" onchange="renderAttLog()" style="width:auto">
+          <option value="">Tüm Durumlar</option>
+          <option value="Gitti">Gitti</option>
+          <option value="Gitmedi">Gitmedi</option>
+        </select>
+        <input type="month" class="inp" id="fc-month" onchange="renderAttLog()" style="width:auto">
+      </div>
+
+      <div class="card">
+        <div id="att-log"></div>
+      </div>
+    </div>
+
+    <!-- ─── HAFTALIK ──────────────────────── -->
+    <div id="p-haftalik" class="page">
+      <div class="week-nav">
+        <button class="btn btn-g btn-sm" onclick="wkMove(-1)">← Önceki</button>
+        <span class="week-lbl" id="wk-lbl"></span>
+        <button class="btn btn-g btn-sm" onclick="wkMove(1)">Sonraki →</button>
+        <button class="btn btn-g btn-sm" onclick="wkReset()" style="margin-left:auto">Bu Hafta</button>
+      </div>
+      <div class="wg" id="week-grid"></div>
+    </div>
+
+    <!-- ─── NOTLAR ────────────────────────── -->
+    <div id="p-notlar" class="page">
+      <div class="sh mb24">
+        <div>
+          <div class="sh-title">Not Takibi</div>
+          <div class="sh-sub">Vize, Final ve Dönem Sonu</div>
+        </div>
+        <button class="btn btn-p" onclick="openModal('add-grade')">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Not Gir
+        </button>
+      </div>
+
+      <div class="card mb24">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ders</th>
+                <th>Kredi</th>
+                <th>Vize</th>
+                <th>Final</th>
+                <th>Ortalama</th>
+                <th>Harf</th>
+                <th>Devam</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="grades-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- GPA summary -->
+      <div class="card" id="gpa-summary"></div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="ch"><span class="ct">Hesaplama Formülü</span></div>
+        <div style="font-size:12.5px;color:var(--t2);line-height:2">
+          <span style="color:var(--accent2);font-family:var(--mono);font-weight:700">Ortalama</span> = Vize × %40 + Final × %60
+          &nbsp;&nbsp;|&nbsp;&nbsp;
+          <span style="color:var(--green)">AA</span>: 90–100
+          &nbsp;<span style="color:var(--accent2)">BA</span>: 85–89
+          &nbsp;<span style="color:var(--accent2)">BB</span>: 75–84
+          &nbsp;<span style="color:var(--amber)">CB</span>: 70–74
+          &nbsp;<span style="color:var(--amber)">CC</span>: 60–69
+          &nbsp;<span style="color:var(--red)">FF</span>: &lt;60
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── DEVAMSIZLIK ───────────────────── -->
+    <div id="p-devamsizlik" class="page">
+      <div class="sh mb16">
+        <div>
+          <div class="sh-title">Devamsızlık Hakkı</div>
+          <div class="sh-sub">Her ders için kalan hak takibi</div>
+        </div>
+      </div>
+      <div class="info-banner mb24">
+        Teorik dersler için toplam ders saatinin <strong>%30'u</strong>, uygulamalı dersler için <strong>%20'si</strong> devamsızlık hakkıdır.
+        Hesaplama: <strong>Kredi × 14 hafta = Toplam Saat</strong>
+      </div>
+      <div id="abs-list"></div>
+    </div>
+
+    <!-- ─── RAPOR ──────────────────────────── -->
+    <div id="p-rapor" class="page">
+      <div class="sh mb24">
+        <div>
+          <div class="sh-title">Dönem Raporu</div>
+          <div class="sh-sub">2025–2026 Bahar — Akademik Performans</div>
+        </div>
+        <button class="btn btn-g" onclick="exportCSV()">
+          <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          CSV İndir
+        </button>
+      </div>
+
+      <div class="g3 mb24" id="rep-kpis"></div>
+
+      <div class="g2 mb24">
+        <div class="card">
+          <div class="ch"><span class="ct">Ders Bazlı Devam Oranı</span></div>
+          <div id="rep-bars" style="padding-top:8px"></div>
+        </div>
+        <div class="card">
+          <div class="ch"><span class="ct">Haftalık Trend</span></div>
+          <div id="rep-trend" style="height:130px;display:flex;align-items:flex-end"></div>
+          <div id="rep-trend-lbl" style="display:flex;gap:5px;margin-top:6px"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><span class="ct">Detaylı Ders Analizi</span></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ders</th>
+                <th>Toplam</th>
+                <th>Gitti</th>
+                <th>Gitmedi</th>
+                <th>Devam %</th>
+                <th>Vize</th>
+                <th>Final</th>
+                <th>Ort.</th>
+                <th>Harf</th>
+                <th>Risk</th>
+              </tr>
+            </thead>
+            <tbody id="rep-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<!-- ═══ MODAL ══════════════════════════════════════════════════ -->
+<div class="overlay" id="overlay" onclick="overlayClick(event)">
+  <div class="modal" id="modal-body"></div>
+</div>
+<script>
+/* ═══════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════ */
+let attToggle='Gitti';
+let curWeek=new Date('2026-03-09');
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+const pageTitles={
+  dashboard:'Dashboard',dersler:'Derslerim',yoklama:'Yoklama Kayıtları',
+  haftalik:'Haftalık Görünüm',notlar:'Not Takibi',
+  devamsizlik:'Devamsızlık Hakkı',rapor:'Dönem Raporu'
+};
+
+function go(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(b=>b.classList.remove('on'));
+  document.getElementById('p-'+name).classList.add('on');
+  document.getElementById('page-title').textContent=pageTitles[name];
+  document.querySelectorAll('.ni').forEach(b=>{
+    if((b.getAttribute('onclick')||'').includes("'"+name+"'"))b.classList.add('on');
+  });
+  render(name);
+}
+
+function render(n){
+  if(n==='dashboard')renderDash();
+  if(n==='dersler')renderCourses();
+  if(n==='yoklama')renderYoklama();
+  if(n==='haftalik')renderWeek();
+  if(n==='notlar')renderNotlar();
+  if(n==='devamsizlik')renderAbs();
+  if(n==='rapor')renderRapor();
+}
+
+/* ═══════════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════════ */
+function renderDash(){
+  const total=DB.att.length,went=DB.att.filter(a=>a.status==='Gitti').length;
+  const pct=total?Math.round(went/total*100):0;
+  const risk=DB.courses.filter(c=>stats(c.id).pct<70).length;
+  const creds=DB.courses.reduce((s,c)=>s+c.credit,0);
+
+  document.getElementById('dash-kpis').innerHTML=`
+    <div class="kpi k-blue"><div class="kl">Toplam Ders</div><div class="kv">${DB.courses.length}</div><div class="ks">${creds} kredi</div></div>
+    <div class="kpi k-green"><div class="kl">Genel Devam</div><div class="kv">${pct}%</div><div class="ks">${went} / ${total} ders</div></div>
+    <div class="kpi k-red"><div class="kl">Devamsızlık</div><div class="kv">${total-went}</div><div class="ks">toplam gidilmeyen</div></div>
+    <div class="kpi k-amber"><div class="kl">Riskli Ders</div><div class="kv">${risk}</div><div class="ks">%70 altı devam</div></div>
+  `;
+
+  document.getElementById('dash-bars').innerHTML=DB.courses.map(c=>{
+    const s=stats(c.id),bc=s.pct>=80?'g':s.pct>=65?'a':'r';
+    const col=s.pct>=80?'var(--green)':s.pct>=65?'var(--amber)':'var(--red)';
+    return`<div style="margin-bottom:13px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span style="font-size:12.5px;font-weight:600">${c.name}</span>
+        <span style="font-family:var(--mono);font-size:11.5px;color:${col}">${s.pct}%</span>
+      </div>
+      <div class="bar"><div class="bar-f ${bc}" style="width:${s.pct}%"></div></div>
+      <div style="font-size:10.5px;color:var(--t3);margin-top:3px">${s.went} gitti · ${s.miss} gitmedi</div>
+    </div>`;
+  }).join('');
+
+  const recent=[...DB.att].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,12);
+  document.getElementById('dash-recent').innerHTML=recent.map(a=>{
+    const c=C(a.cid);const cls=a.status==='Gitti'?'went':'miss';
+    return`<div class="arow">
+      <div class="adot ${cls}"></div>
+      <div class="adate">${fmtDate(a.date)}</div>
+      <div class="astatus ${cls}">${a.status}</div>
+      <div class="acourse">${c?c.name.split(' ').slice(0,2).join(' '):'?'}</div>
+    </div>`;
+  }).join('');
+
+  const riskCourses=DB.courses.filter(c=>stats(c.id).pct<70);
+  if(riskCourses.length){
+    document.getElementById('dash-alerts').innerHTML=`
+      <div class="card" style="border-color:rgba(232,93,110,.25);background:rgba(232,93,110,.04)">
+        <div class="ch"><span class="ct" style="color:var(--red)">Devamsızlık Uyarıları</span></div>
+        ${riskCourses.map(c=>{
+          const s=stats(c.id);
+          const lim=Math.floor(c.credit*14*0.3);
+          return`<div style="display:flex;align-items:center;gap:16px;padding:11px 0;border-bottom:1px solid var(--b1)">
+            <div style="flex:1">
+              <div style="font-weight:600;font-size:13.5px">${c.name}</div>
+              <div style="font-size:11.5px;color:var(--t2);margin-top:2px">Devam: ${s.pct}% · Gidilmeyen: ${s.miss} · Limit: ${lim} saat</div>
+            </div>
+            <span class="risk risk-bad">Riskli</span>
+          </div>`;
+        }).join('')}
+      </div>`;
+  } else {
+    document.getElementById('dash-alerts').innerHTML=`
+      <div class="card" style="border-color:rgba(52,201,123,.2);background:rgba(52,201,123,.04)">
+        <div style="display:flex;align-items:center;gap:12px">
+          <svg style="width:28px;height:28px;stroke:var(--green);fill:none;stroke-width:2;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+          <div>
+            <div style="font-weight:700;margin-bottom:2px">Tüm dersler güvende</div>
+            <div style="font-size:12.5px;color:var(--t2)">Hiçbir ders devamsızlık limitine yaklaşmıyor.</div>
+          </div>
+        </div>
+      </div>`;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   DERSLER
+═══════════════════════════════════════════ */
+function renderCourses(){
+  document.getElementById('nb-dersler').textContent=DB.courses.length;
+  if(!DB.courses.length){
+    document.getElementById('courses-list').innerHTML=`<div class="empty"><div class="empty-txt">Henüz ders eklenmedi.</div></div>`;
+    return;
+  }
+  document.getElementById('courses-list').innerHTML=DB.courses.map(c=>{
+    const s=stats(c.id),bc=s.pct>=80?'g':s.pct>=65?'a':'r';
+    const col=s.pct>=80?'var(--green)':s.pct>=65?'var(--amber)':'var(--red)';
+    const g=DB.grades[c.id]||{};
+    const av=avg(c.id);const hl=av!==null?letter(av):null;
+    return`<div class="citem">
+      <div>
+        <div class="cn">${c.name}</div>
+        <div class="cc">${c.code}</div>
+        <div class="cmeta">
+          <span>
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            ${c.inst.trim()}
+          </span>
+          ${c.room?`<span><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>${c.room}</span>`:''}
+          <span>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            ${c.credit} kredi
+          </span>
+        </div>
+        <div class="bar" style="max-width:320px;margin-top:10px"><div class="bar-f ${bc}" style="width:${s.pct}%"></div></div>
+        <div style="font-size:11px;color:var(--t3);margin-top:4px">${s.went} gitti · ${s.miss} gitmedi · <span style="color:${col};font-weight:600">${s.pct}%</span></div>
+      </div>
+      <div class="cright">
+        <span class="tag ${c.type==='Zorunlu'?'tag-z':'tag-s'}">${c.type}</span>
+        <span class="gp gp-${hl?gClass(hl):'N'}">${hl||'—'}</span>
+        <span class="risk risk-${riskOf(s.pct)}">${riskLbl(s.pct)}</span>
+        <div style="display:flex;gap:6px;margin-top:4px">
+          <button class="btn btn-g btn-sm" onclick="openModal('edit-course',${c.id})">Düzenle</button>
+          <button class="btn btn-d btn-sm" onclick="confirmDeleteCourse(${c.id})">Sil</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ═══════════════════════════════════════════
+   YOKLAMA
+═══════════════════════════════════════════ */
+function renderYoklama(){
+  const opts=DB.courses.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+  document.getElementById('att-course').innerHTML=opts;
+  document.getElementById('fc-course').innerHTML='<option value="">Tüm Dersler</option>'+opts;
+  document.getElementById('att-date').value='2026-03-12';
+  renderAttLog();
+}
+
+function renderAttLog(){
+  const fc=document.getElementById('fc-course').value;
+  const fs=document.getElementById('fc-status').value;
+  const fm=document.getElementById('fc-month').value;
+
+  let list=[...DB.att].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  if(fc)list=list.filter(a=>a.cid==fc);
+  if(fs)list=list.filter(a=>a.status===fs);
+  if(fm)list=list.filter(a=>a.date.startsWith(fm));
+
+  document.getElementById('att-count-lbl').textContent=`${list.length} kayıt`;
+
+  if(!list.length){
+    document.getElementById('att-log').innerHTML=`<div class="empty"><div class="empty-txt">Kayıt bulunamadı.</div></div>`;
+    return;
+  }
+  document.getElementById('att-log').innerHTML=list.map(a=>{
+    const c=C(a.cid);const cls=a.status==='Gitti'?'went':'miss';
+    return`<div class="arow">
+      <div class="adot ${cls}"></div>
+      <div class="adate">${fmtDate(a.date)}</div>
+      <div class="astatus ${cls}">${a.status}</div>
+      <div class="acourse">${c?c.name:'-'}</div>
+      <div class="anote">${a.note||''}</div>
+      <div class="aactions">
+        <button class="btn btn-g btn-sm" onclick="openModal('edit-att',${a.id})">Düzenle</button>
+        <button class="btn btn-d btn-sm" onclick="deleteAtt(${a.id})">Sil</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setToggle(s){
+  attToggle=s;
+  document.getElementById('tg-g').classList.toggle('on',s==='Gitti');
+  document.getElementById('tg-m').classList.toggle('on',s==='Gitmedi');
+}
+
+function addAtt(){
+  const cid=parseInt(document.getElementById('att-course').value);
+  const date=document.getElementById('att-date').value;
+  const note=document.getElementById('att-note').value;
+  if(!date){toast('Tarih seçin!',true);return}
+  DB.att.push({id:DB.nextId++,cid,date,status:attToggle,note});
+  document.getElementById('att-note').value='';
+  renderAttLog();
+  toast('Yoklama kaydedildi');
+}
+
+function deleteAtt(id){
+  DB.att=DB.att.filter(a=>a.id!==id);
+  renderAttLog();
+  toast('Kayıt silindi');
+}
+
+/* ═══════════════════════════════════════════
+   WEEKLY
+═══════════════════════════════════════════ */
+function renderWeek(){
+  const ws=weekStart(curWeek);
+  const days=Array.from({length:7},(_,i)=>new Date(ws.getTime()+i*864e5));
+  const names=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+  const today='2026-03-12';
+
+  document.getElementById('wk-lbl').textContent=`${fmtShort(days[0])} – ${fmtShort(days[6])} ${days[0].getFullYear()}`;
+
+  document.getElementById('week-grid').innerHTML=days.map((d,i)=>{
+    const ds=d.toISOString().split('T')[0];
+    const atts=DB.att.filter(a=>a.date===ds);
+    const isT=ds===today;
+    const evs=atts.map(a=>{
+      const c=C(a.cid);
+      return`<div class="devent ${a.status==='Gitti'?'went':'miss'}">${c?c.name.split(' ')[0]:'-'}</div>`;
+    }).join('');
+    return`<div class="dayc ${isT?'today':''}">
+      <div class="dayh"><div class="dn">${names[i]}</div><div class="dd">${d.getDate()}</div></div>
+      <div class="daye">${evs}</div>
+    </div>`;
+  }).join('');
+}
+
+function wkMove(d){curWeek=new Date(curWeek.getTime()+d*7*864e5);renderWeek()}
+function wkReset(){curWeek=new Date('2026-03-09');renderWeek()}
+
+/* ═══════════════════════════════════════════
+   NOTLAR
+═══════════════════════════════════════════ */
+function renderNotlar(){
+  const rows=DB.courses.map(c=>{
+    const g=DB.grades[c.id]||{};
+    const vize=g.vize!=null?g.vize:null;
+    const final=g.final!=null?g.final:null;
+    const av=avg(c.id);const hl=av!==null?letter(av):null;
+    const s=stats(c.id);
+    return`<tr>
+      <td><div style="font-weight:600">${c.name}</div><div style="font-size:10.5px;font-family:var(--mono);color:var(--t3);margin-top:2px">${c.code}</div></td>
+      <td><span style="font-family:var(--mono)">${c.credit}</span></td>
+      <td><span style="font-family:var(--mono);color:${vize!=null?(vize>=70?'var(--green)':'var(--red)'):'var(--t3)'}">${vize!=null?vize:'—'}</span></td>
+      <td><span style="font-family:var(--mono);color:${final!=null?(final>=60?'var(--green)':'var(--red)'):'var(--t3)'}">${final!=null?final:'—'}</span></td>
+      <td><span style="font-family:var(--mono);font-weight:700;color:${av!=null?(av>=60?'var(--t1)':'var(--red)'):'var(--t3)'}">${av!=null?av:'—'}</span></td>
+      <td><span class="gp gp-${hl?gClass(hl):'N'}">${hl||'—'}</span></td>
+      <td><span style="font-family:var(--mono);color:${s.pct>=80?'var(--green)':s.pct>=65?'var(--amber)':'var(--red)'}">${s.pct}%</span></td>
+      <td><button class="btn btn-g btn-sm" onclick="openModal('grade',${c.id})">Düzenle</button></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('grades-tbody').innerHTML=rows;
+
+  // GPA summary
+  const graded=DB.courses.filter(c=>avg(c.id)!==null);
+  if(graded.length){
+    const avgs=graded.map(c=>avg(c.id));
+    const totalAvg=(avgs.reduce((a,b)=>a+b,0)/avgs.length).toFixed(1);
+    const passing=graded.filter(c=>avg(c.id)>=60).length;
+    document.getElementById('gpa-summary').innerHTML=`
+      <div class="ch"><span class="ct">Genel Akademik Durum</span></div>
+      <div style="display:flex;gap:32px;flex-wrap:wrap">
+        <div><div style="font-size:10px;font-family:var(--mono);color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px">Genel Ortalama</div>
+          <div style="font-family:var(--mono);font-size:36px;font-weight:800;color:var(--accent2)">${totalAvg}</div></div>
+        <div><div style="font-size:10px;font-family:var(--mono);color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px">Geçen Dersler</div>
+          <div style="font-family:var(--mono);font-size:36px;font-weight:800;color:var(--green)">${passing}/${graded.length}</div></div>
+        <div style="flex:1;min-width:200px">
+          <div style="font-size:10px;font-family:var(--mono);color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px">Not Dağılımı</div>
+          ${graded.map(c=>{const av2=avg(c.id);const hl2=letter(av2);return`
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:7px">
+              <div style="font-size:12px;flex:1;color:var(--t2)">${c.name.split(' ').slice(0,3).join(' ')}</div>
+              <div class="bar" style="width:100px"><div class="bar-f ${av2>=80?'g':av2>=60?'a':'r'}" style="width:${av2}%"></div></div>
+              <span class="gp gp-${gClass(hl2)}" style="min-width:32px;text-align:center">${hl2}</span>
+            </div>`}).join('')}
+        </div>
+      </div>`;
+  } else {
+    document.getElementById('gpa-summary').innerHTML=`
+      <div class="ch"><span class="ct">Genel Akademik Durum</span></div>
+      <div style="color:var(--t3);font-size:13px">Hesaplama için not girin.</div>`;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   DEVAMSIZLIK
+═══════════════════════════════════════════ */
+function renderAbs(){
+  document.getElementById('abs-list').innerHTML=DB.courses.map(c=>{
+    const s=stats(c.id);
+    const totalH=c.credit*14,lim=Math.floor(totalH*0.3);
+    const used=s.miss,rem=Math.max(0,lim-used);
+    const pctUsed=Math.min(100,Math.round(used/lim*100));
+    const bc=pctUsed<50?'g':pctUsed<80?'a':'r';
+    const over=used>lim;
+    const remCol=rem===0?'var(--red)':rem<=2?'var(--amber)':'var(--green)';
+    return`<div class="ab-card">
+      <div class="ab-name">${c.name} <span class="tag ${c.type==='Zorunlu'?'tag-z':'tag-s'}" style="margin-left:8px">${c.type}</span></div>
+      <div class="ab-row">
+        <div class="ab-item">Kredi: <strong>${c.credit}</strong></div>
+        <div class="ab-item">Toplam Saat: <strong>${totalH}</strong></div>
+        <div class="ab-item">Limit (%30): <strong>${lim} saat</strong></div>
+        <div class="ab-item">Kullanılan: <strong style="color:${over?'var(--red)':'var(--t1)'}">${used}</strong></div>
+        <div class="ab-item">Kalan: <strong style="color:${remCol}">${rem} saat</strong></div>
+      </div>
+      <div class="bar"><div class="bar-f ${bc}" style="width:${pctUsed}%"></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:5px;font-size:11.5px;color:var(--t3)">
+        <span>${pctUsed}% kullanıldı</span>
+        <span style="font-weight:700;color:${over?'var(--red)':rem<=2?'var(--amber)':'var(--t3)'}">${over?'LIMİT ASILDI':rem===0?'Hak kalmadı':rem+' saat hakkın var'}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ═══════════════════════════════════════════
+   RAPOR
+═══════════════════════════════════════════ */
+function renderRapor(){
+  const total=DB.att.length,went=DB.att.filter(a=>a.status==='Gitti').length;
+  const pct=total?Math.round(went/total*100):0;
+  const avgs=DB.courses.map(c=>avg(c.id)).filter(x=>x!==null);
+  const gpa=avgs.length?(avgs.reduce((a,b)=>a+b,0)/avgs.length).toFixed(1):'—';
+  const wks=activeWeeks();
+
+  document.getElementById('rep-kpis').innerHTML=`
+    <div class="kpi k-green"><div class="kl">Genel Devam</div><div class="kv">${pct}%</div><div class="ks">${went} / ${total}</div></div>
+    <div class="kpi k-blue"><div class="kl">Not Ortalaması</div><div class="kv">${gpa}</div><div class="ks">${avgs.length} ders değerlendirildi</div></div>
+    <div class="kpi k-amber"><div class="kl">Aktif Hafta</div><div class="kv">${wks}</div><div class="ks">kayıt haftası</div></div>
+  `;
+
+  document.getElementById('rep-bars').innerHTML=DB.courses.map(c=>{
+    const s=stats(c.id);const col=s.pct>=80?'var(--green)':s.pct>=65?'var(--amber)':'var(--red)';
+    return`<div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span style="font-size:12px;color:var(--t2)">${c.name}</span>
+        <span style="font-family:var(--mono);font-size:11px;color:${col}">${s.pct}%</span>
+      </div>
+      <div class="bar"><div class="bar-f ${s.pct>=80?'g':s.pct>=65?'a':'r'}" style="width:${s.pct}%"></div></div>
+    </div>`;
+  }).join('');
+
+  const trend=weeklyTrend();
+  const mh=130;
+  document.getElementById('rep-trend').innerHTML=`
+    <div class="mchart" style="height:${mh}px;width:100%;align-items:flex-end;gap:5px">
+      ${trend.slice(-8).map(w=>{
+        const h=Math.max(4,Math.round((w.pct/100)*mh));
+        const col=w.pct>=80?'var(--green)':w.pct>=65?'var(--amber)':'var(--red)';
+        return`<div class="mbar-wrap">
+          <div class="mbar-val">${w.pct}%</div>
+          <div class="mbar" style="height:${h}px;background:${col}"></div>
+          <div class="mbar-lbl">${w.label}</div>
+        </div>`;
+      }).join('')}
+    </div>`;
+
+  document.getElementById('rep-tbody').innerHTML=DB.courses.map(c=>{
+    const s=stats(c.id);const g=DB.grades[c.id]||{};
+    const av=avg(c.id);const hl=av!==null?letter(av):null;
+    const col=s.pct>=80?'var(--green)':s.pct>=65?'var(--amber)':'var(--red)';
+    return`<tr>
+      <td><span style="font-weight:600">${c.name}</span></td>
+      <td><span style="font-family:var(--mono)">${s.total}</span></td>
+      <td><span style="font-family:var(--mono);color:var(--green)">${s.went}</span></td>
+      <td><span style="font-family:var(--mono);color:var(--red)">${s.miss}</span></td>
+      <td><span style="font-family:var(--mono);color:${col};font-weight:700">${s.pct}%</span></td>
+      <td><span style="font-family:var(--mono)">${g.vize!=null?g.vize:'—'}</span></td>
+      <td><span style="font-family:var(--mono)">${g.final!=null?g.final:'—'}</span></td>
+      <td><span style="font-family:var(--mono);font-weight:700">${av!=null?av:'—'}</span></td>
+      <td><span class="gp gp-${hl?gClass(hl):'N'}">${hl||'—'}</span></td>
+      <td><span class="risk risk-${riskOf(s.pct)}">${riskLbl(s.pct)}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function activeWeeks(){
+  const ws=new Set(DB.att.map(a=>weekStart(new Date(a.date)).toISOString().split('T')[0]));
+  return ws.size;
+}
+
+function weeklyTrend(){
+  const m={};
+  DB.att.forEach(a=>{
+    const k=weekStart(new Date(a.date)).toISOString().split('T')[0];
+    if(!m[k])m[k]={w:0,t:0};
+    m[k].t++;if(a.status==='Gitti')m[k].w++;
+  });
+  return Object.entries(m).sort().map(([k,v])=>({
+    label:new Date(k).toLocaleDateString('tr-TR',{month:'short',day:'numeric'}),
+    pct:Math.round(v.w/v.t*100)
+  }));
+}
+
+function exportCSV(){
+  const lines=['Ders,Toplam,Gitti,Gitmedi,Devam%,Vize,Final,Ortalama,Harf,Risk'];
+  DB.courses.forEach(c=>{
+    const s=stats(c.id);const g=DB.grades[c.id]||{};
+    const av=avg(c.id);const hl=av!==null?letter(av):'-';
+    lines.push(`"${c.name}",${s.total},${s.went},${s.miss},${s.pct}%,${g.vize!=null?g.vize:'-'},${g.final!=null?g.final:'-'},${av!=null?av:'-'},${hl},${riskLbl(s.pct)}`);
+  });
+  const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\n')],{type:'text/csv;charset=utf-8;'}));
+  Object.assign(document.createElement('a'),{href:url,download:'donem-raporu.csv'}).click();
+  URL.revokeObjectURL(url);
+}
+
+/* ═══════════════════════════════════════════
+   MODALS
+═══════════════════════════════════════════ */
+function openModal(type, id){
+  const mb=document.getElementById('modal-body');
+
+  if(type==='add-att'){
+    const opts=DB.courses.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+    mb.innerHTML=`
+      <button class="mclose" onclick="closeModal()">×</button>
+      <div class="mtitle">Yoklama Ekle</div>
+      <div class="fg"><label class="fl">Ders</label><select class="inp" id="ma-c">${opts}</select></div>
+      <div class="frow">
+        <div class="fg"><label class="fl">Tarih</label><input type="date" class="inp" id="ma-d" value="2026-03-12"></div>
+        <div class="fg"><label class="fl">Durum</label>
+          <div class="toggle"><button class="tb on" id="ma-g" onclick="ma_g('Gitti')">Gitti</button><button class="tb" id="ma-m" onclick="ma_g('Gitmedi')">Gitmedi</button></div>
+        </div>
+      </div>
+      <div class="fg"><label class="fl">Açıklama</label><input type="text" class="inp" id="ma-n" placeholder="Hastalık, vb..."></div>
+      <button class="btn btn-p" style="width:100%;margin-top:4px" onclick="saveModalAtt()">Kaydet</button>`;
+
+  } else if(type==='edit-att'){
+    const a=DB.att.find(x=>x.id===id);if(!a)return;
+    const opts=DB.courses.map(c=>`<option value="${c.id}" ${c.id===a.cid?'selected':''}>${c.name}</option>`).join('');
+    mb.innerHTML=`
+      <button class="mclose" onclick="closeModal()">×</button>
+      <div class="mtitle">Yoklama Düzenle</div>
+      <div class="fg"><label class="fl">Ders</label><select class="inp" id="ea-c">${opts}</select></div>
+      <div class="frow">
+        <div class="fg"><label class="fl">Tarih</label><input type="date" class="inp" id="ea-d" value="${a.date}"></div>
+        <div class="fg"><label class="fl">Durum</label>
+          <div class="toggle">
+            <button class="tb ${a.status==='Gitti'?'on':''}" id="ea-g" onclick="document.getElementById('ea-g').classList.add('on');document.getElementById('ea-m').classList.remove('on')">Gitti</button>
+            <button class="tb ${a.status==='Gitmedi'?'on':''}" id="ea-m" onclick="document.getElementById('ea-m').classList.add('on');document.getElementById('ea-g').classList.remove('on')">Gitmedi</button>
+          </div>
+        </div>
+      </div>
+      <div class="fg"><label class="fl">Açıklama</label><input type="text" class="inp" id="ea-n" value="${a.note||''}"></div>
+      <button class="btn btn-p" style="width:100%;margin-top:4px" onclick="saveEditAtt(${id})">Güncelle</button>`;
+
+  } else if(type==='grade'||type==='add-grade'){
+    const opts=DB.courses.map(c=>`<option value="${c.id}" ${c.id===id?'selected':''}>${c.name}</option>`).join('');
+    const g=id&&DB.grades[id]?DB.grades[id]:{};
+    mb.innerHTML=`
+      <button class="mclose" onclick="closeModal()">×</button>
+      <div class="mtitle">Not Gir / Düzenle</div>
+      <div class="fg"><label class="fl">Ders</label><select class="inp" id="ng-c" onchange="gradePreview()">${opts}</select></div>
+      <div class="frow">
+        <div class="fg"><label class="fl">Vize Notu (0–100)</label><input type="number" class="inp" id="ng-v" min="0" max="100" value="${g.vize!=null?g.vize:''}" placeholder="—" oninput="gradePreview()"></div>
+        <div class="fg"><label class="fl">Final Notu (0–100)</label><input type="number" class="inp" id="ng-f" min="0" max="100" value="${g.final!=null?g.final:''}" placeholder="—" oninput="gradePreview()"></div>
+      </div>
+      <div class="grade-preview" id="gprev">Vize veya Final girerek hesaplamayı görün.</div>
+      <button class="btn btn-p" style="width:100%;margin-top:4px" onclick="saveGrade()">Kaydet</button>`;
+    gradePreview();
+
+  } else if(type==='add-course'){
+    mb.innerHTML=`
+      <button class="mclose" onclick="closeModal()">×</button>
+      <div class="mtitle">Ders Ekle</div>
+      <div class="fg"><label class="fl">Ders Adı</label><input class="inp" id="nc-n" placeholder="Veri Yapıları ve Algoritmalar"></div>
+      <div class="frow">
+        <div class="fg"><label class="fl">Ders Kodu</label><input class="inp" id="nc-code" placeholder="251132206"></div>
+        <div class="fg"><label class="fl">Kredi</label><input type="number" class="inp" id="nc-cr" value="3" min="1" max="8"></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label class="fl">Tür</label><select class="inp" id="nc-t"><option>Zorunlu</option><option>Seçmeli</option></select></div>
+        <div class="fg"><label class="fl">Derslik</label><input class="inp" id="nc-r" placeholder="Z-35"></div>
+      </div>
+      <div class="fg"><label class="fl">Öğretim Üyesi</label><input class="inp" id="nc-i" placeholder="Dr. Öğr. Üyesi ..."></div>
+      <button class="btn btn-p" style="width:100%;margin-top:6px" onclick="saveCourse()">Ekle</button>`;
+
+  } else if(type==='edit-course'){
+    const c=C(id);if(!c)return;
+    mb.innerHTML=`
+      <button class="mclose" onclick="closeModal()">×</button>
+      <div class="mtitle">Dersi Düzenle</div>
+      <div class="fg"><label class="fl">Ders Adı</label><input class="inp" id="ec-n" value="${c.name}"></div>
+      <div class="frow">
+        <div class="fg"><label class="fl">Ders Kodu</label><input class="inp" id="ec-code" value="${c.code}"></div>
+        <div class="fg"><label class="fl">Kredi</label><input type="number" class="inp" id="ec-cr" value="${c.credit}" min="1" max="8"></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label class="fl">Tür</label><select class="inp" id="ec-t"><option ${c.type==='Zorunlu'?'selected':''}>Zorunlu</option><option ${c.type==='Seçmeli'?'selected':''}>Seçmeli</option></select></div>
+        <div class="fg"><label class="fl">Derslik</label><input class="inp" id="ec-r" value="${c.room||''}"></div>
+      </div>
+      <div class="fg"><label class="fl">Öğretim Üyesi</label><input class="inp" id="ec-i" value="${c.inst}"></div>
+      <button class="btn btn-p" style="width:100%;margin-top:6px" onclick="updateCourse(${id})">Güncelle</button>`;
+  }
+
+  document.getElementById('overlay').classList.add('open');
+}
+
+/* modal helpers */
+let maStatus='Gitti';
+function ma_g(s){maStatus=s;document.getElementById('ma-g').classList.toggle('on',s==='Gitti');document.getElementById('ma-m').classList.toggle('on',s==='Gitmedi')}
+
+function saveModalAtt(){
+  const cid=parseInt(document.getElementById('ma-c').value);
+  const date=document.getElementById('ma-d').value;
+  const note=document.getElementById('ma-n').value;
+  if(!date){toast('Tarih seçin!',true);return}
+  DB.att.push({id:DB.nextId++,cid,date,status:maStatus,note});
+  closeModal();toast('Yoklama eklendi');
+  if(document.getElementById('p-dashboard').classList.contains('on'))renderDash();
+}
+
+function saveEditAtt(id){
+  const a=DB.att.find(x=>x.id===id);
+  a.cid=parseInt(document.getElementById('ea-c').value);
+  a.date=document.getElementById('ea-d').value;
+  a.status=document.getElementById('ea-g').classList.contains('on')?'Gitti':'Gitmedi';
+  a.note=document.getElementById('ea-n').value;
+  closeModal();renderAttLog();toast('Güncellendi');
+}
+
+function gradePreview(){
+  const cid=parseInt(document.getElementById('ng-c').value);
+  const v=parseFloat(document.getElementById('ng-v').value);
+  const f=parseFloat(document.getElementById('ng-f').value);
+  const vv=isNaN(v)?null:v,fv=isNaN(f)?null:f;
+  const av=vv!==null||fv!==null?Math.round((vv||0)*0.4+(fv||0)*0.6):null;
+  const hl=av!==null?letter(av):null;
+  const col=av===null?'var(--t2)':av>=60?'var(--green)':'var(--red)';
+  document.getElementById('gprev').innerHTML=av!==null
+    ?`<span style="color:var(--t2)">${vv||0} × 0.4 + ${fv||0} × 0.6 = </span><strong style="color:var(--t1)">${av}</strong> <span style="color:${col};font-size:18px;font-weight:800;margin-left:8px">${hl}</span>`
+    :'Vize veya Final girerek hesaplamayı görün.';
+}
+
+function saveGrade(){
+  const cid=parseInt(document.getElementById('ng-c').value);
+  const v=parseFloat(document.getElementById('ng-v').value);
+  const f=parseFloat(document.getElementById('ng-f').value);
+  if(!DB.grades[cid])DB.grades[cid]={vize:null,final:null};
+  if(!isNaN(v))DB.grades[cid].vize=v;
+  if(!isNaN(f))DB.grades[cid].final=f;
+  closeModal();renderNotlar();toast('Notlar kaydedildi');
+}
+
+function saveCourse(){
+  const name=document.getElementById('nc-n').value.trim();
+  if(!name){toast('Ders adı gerekli!',true);return}
+  const newId=Math.max(...DB.courses.map(c=>c.id),30000)+1;
+  DB.courses.push({
+    id:newId,
+    code:document.getElementById('nc-code').value,
+    name,credit:parseInt(document.getElementById('nc-cr').value)||3,
+    type:document.getElementById('nc-t').value,
+    room:document.getElementById('nc-r').value,
+    inst:document.getElementById('nc-i').value
+  });
+  closeModal();renderCourses();toast('Ders eklendi');
+}
+
+function updateCourse(id){
+  const c=C(id);
+  c.name=document.getElementById('ec-n').value.trim();
+  c.code=document.getElementById('ec-code').value;
+  c.credit=parseInt(document.getElementById('ec-cr').value)||c.credit;
+  c.type=document.getElementById('ec-t').value;
+  c.room=document.getElementById('ec-r').value;
+  c.inst=document.getElementById('ec-i').value;
+  closeModal();renderCourses();toast('Ders güncellendi');
+}
+
+function confirmDeleteCourse(id){
+  const c=C(id);
+  const mb=document.getElementById('modal-body');
+  mb.innerHTML=`
+    <button class="mclose" onclick="closeModal()">×</button>
+    <div class="mtitle">Dersi Sil</div>
+    <div class="confirm-box">
+      <strong>"${c.name}"</strong> dersini silmek istediğinizden emin misiniz?<br>
+      Bu derse ait <strong style="color:var(--t1)">${attOf(id).length} yoklama kaydı</strong> da silinecek.
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-g" style="flex:1" onclick="closeModal()">Vazgeç</button>
+      <button class="btn btn-d" style="flex:1" onclick="deleteCourse(${id})">Evet, Sil</button>
+    </div>`;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function deleteCourse(id){
+  DB.courses=DB.courses.filter(c=>c.id!==id);
+  DB.att=DB.att.filter(a=>a.cid!==id);
+  delete DB.grades[id];
+  closeModal();renderCourses();toast('Ders silindi');
+}
+
+function closeModal(){document.getElementById('overlay').classList.remove('open')}
+function overlayClick(e){if(e.target===document.getElementById('overlay'))closeModal()}
+
+/* ═══════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════ */
+function toast(msg,err=false){
+  const t=document.createElement('div');
+  t.className='toast';
+  t.innerHTML=`<div class="toast-dot ${err?'err':''}"></div>${msg}`;
+  document.body.appendChild(t);
+  setTimeout(()=>t.style.opacity='0',2000);
+  setTimeout(()=>t.remove(),2300);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   AUTH — Canvas Particle Background
+═══════════════════════════════════════════════════════════ */
+function startCanvas(canvasId){
+  const canvas = document.getElementById(canvasId);
+  if(!canvas) return ()=>{};
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], animId;
+  function resize(){ W=canvas.width=canvas.offsetWidth||window.innerWidth; H=canvas.height=canvas.offsetHeight||window.innerHeight; }
+  function P(){
+    this.x=Math.random()*W; this.y=Math.random()*H;
+    this.r=Math.random()*1.4+0.3; this.vx=(Math.random()-.5)*.3; this.vy=(Math.random()-.5)*.3;
+    this.a=Math.random()*.45+.08; this.t=Math.random()*Math.PI*2; this.ts=Math.random()*.02+.005;
+    this.h=220+Math.random()*40;
+  }
+  let mx=0,my=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+  function init(){ resize(); particles=[]; const n=Math.min(160,Math.floor((W*H)/9000)); for(let i=0;i<n;i++) particles.push(new P()); }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const bg=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.8);
+    bg.addColorStop(0,'#0c0e1a'); bg.addColorStop(1,'#04050a');
+    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+    const mg=ctx.createRadialGradient(mx,my,0,mx,my,280);
+    mg.addColorStop(0,'rgba(91,115,245,0.06)'); mg.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=mg; ctx.fillRect(0,0,W,H);
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<110){ ctx.beginPath(); ctx.moveTo(particles[i].x,particles[i].y); ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.strokeStyle=`rgba(91,115,245,${(1-d/110)*.1})`; ctx.lineWidth=.5; ctx.stroke(); }
+      }
+    }
+    for(const p of particles){
+      p.t+=p.ts; const a=p.a*(0.7+0.3*Math.sin(p.t));
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`hsla(${p.h},80%,75%,${a})`; ctx.fill();
+      const dx=p.x-mx, dy=p.y-my, d=Math.sqrt(dx*dx+dy*dy);
+      if(d<90){ const f=(90-d)/90; p.vx+=dx/d*f*.35; p.vy+=dy/d*f*.35; }
+      p.vx*=.98; p.vy*=.98; p.x+=p.vx; p.y+=p.vy;
+      if(p.x<-10)p.x=W+10; if(p.x>W+10)p.x=-10;
+      if(p.y<-10)p.y=H+10; if(p.y>H+10)p.y=-10;
+    }
+    for(let y=0;y<H;y+=4){ ctx.fillStyle='rgba(0,0,0,0.012)'; ctx.fillRect(0,y,W,2); }
+    animId=requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',init);
+  init(); draw();
+  return ()=>{ if(animId) cancelAnimationFrame(animId); };
+}
+
+let stopCanvas = startCanvas('auth-canvas');
+
+/* ── Tab switching ───────────────────────────── */
+function switchTab(tab){
+  ['login','register','forgot'].forEach(t=>{
+    document.getElementById('screen-'+t).classList.toggle('on', t===tab);
+    const tabEl = document.getElementById('tab-'+t);
+    if(tabEl) tabEl.classList.toggle('on', t===tab);
+  });
+  ['login-err','reg-err','reg-ok','forgot-err','forgot-ok'].forEach(id=>{
+    const el=document.getElementById(id); if(el){el.classList.remove('show');}
+  });
+}
+
+/* ── Password visibility toggle ─────────────── */
+function toggleVis(inputId, btn){
+  const inp = document.getElementById(inputId);
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  btn.querySelector('svg').innerHTML = show
+    ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+    : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+}
+
+function setLoading(btnId, loading, txt){
+  const btn = document.getElementById(btnId);
+  if(!btn) return;
+  btn.classList.toggle('loading', loading);
+  if(txt) btn.textContent = txt;
+}
+
+function showErr(id, msg){ const el=document.getElementById(id); el.textContent=msg; el.classList.add('show'); }
+function showOk(id, msg){ const el=document.getElementById(id); el.textContent=msg; el.classList.add('show'); }
+function hideMsg(id){ const el=document.getElementById(id); if(el) el.classList.remove('show'); }
+
+/* ── API helper ──────────────────────────────── */
+async function api(method, url, body){
+  const opts = { method, headers: {'Content-Type':'application/json'} };
+  const token = localStorage.getItem('token');
+  if(token) opts.headers['Authorization'] = 'Bearer ' + token;
+  if(body) opts.body = JSON.stringify(body);
+  const res = await fetch(url, opts);
+  const data = await res.json();
+  if(!res.ok) throw new Error(data.error || 'Hata oluştu');
+  return data;
+}
+
+/* ── LOGIN ────────────────────────────────────── */
+async function doLogin(){
+  hideMsg('login-err');
+  const email = document.getElementById('l-email').value.trim();
+  const pass = document.getElementById('l-pass').value;
+  if(!email||!pass){ showErr('login-err','E-posta ve şifre gerekli'); return; }
+  setLoading('login-btn', true, 'Giriş yapılıyor…');
+  try {
+    const data = await api('POST','/api/login',{email, password:pass});
+    localStorage.setItem('token', data.token);
+    localStorage.setItem('user', JSON.stringify(data.user));
+    document.getElementById('auth-wrap').style.transition='opacity .45s';
+    document.getElementById('auth-wrap').style.opacity='0';
+    setTimeout(()=>{ document.getElementById('auth-wrap').classList.add('hidden'); stopCanvas(); initApp(); }, 450);
+  } catch(e) {
+    showErr('login-err', e.message);
+    setLoading('login-btn', false);
+    document.getElementById('login-btn').innerHTML = '<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> Giriş Yap';
+  }
+}
+
+/* ── REGISTER ─────────────────────────────────── */
+async function doRegister(){
+  hideMsg('reg-err'); hideMsg('reg-ok');
+  const name = document.getElementById('r-name').value.trim();
+  const email = document.getElementById('r-email').value.trim();
+  const pass = document.getElementById('r-pass').value;
+  if(!name||!email||!pass){ showErr('reg-err','Tüm alanlar zorunlu'); return; }
+  setLoading('reg-btn', true, 'Kayıt oluşturuluyor…');
+  try {
+    const data = await api('POST','/api/register',{name, email, password:pass});
+    localStorage.setItem('token', data.token);
+    localStorage.setItem('user', JSON.stringify(data.user));
+    document.getElementById('auth-wrap').style.transition='opacity .45s';
+    document.getElementById('auth-wrap').style.opacity='0';
+    setTimeout(()=>{ document.getElementById('auth-wrap').classList.add('hidden'); stopCanvas(); initApp(); }, 450);
+  } catch(e) {
+    showErr('reg-err', e.message);
+    setLoading('reg-btn', false);
+    document.getElementById('reg-btn').innerHTML = '<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg> Kayıt Ol';
+  }
+}
+
+/* ── FORGOT PASSWORD ──────────────────────────── */
+async function doForgot(){
+  hideMsg('forgot-err'); hideMsg('forgot-ok');
+  const email = document.getElementById('f-email').value.trim();
+  if(!email){ showErr('forgot-err','E-posta gerekli'); return; }
+  setLoading('forgot-btn', true, 'Gönderiliyor…');
+  try {
+    const data = await api('POST','/api/forgot-password',{email});
+    showOk('forgot-ok', data.message);
+  } catch(e) {
+    showErr('forgot-err', e.message);
+  }
+  setLoading('forgot-btn', false);
+  document.getElementById('forgot-btn').innerHTML = '<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Link Gönder';
+}
+
+/* ── RESET PASSWORD (token page) ──────────────── */
+function checkResetPage(){
+  if(window.location.pathname === '/reset-password'){
+    document.getElementById('auth-wrap').classList.add('hidden');
+    document.getElementById('reset-page').classList.add('show');
+    startCanvas('auth-canvas2');
+  }
+}
+
+async function doResetPass(){
+  hideMsg('reset-err'); hideMsg('reset-ok');
+  const token = new URLSearchParams(window.location.search).get('token');
+  const pass = document.getElementById('rp-pass').value;
+  const pass2 = document.getElementById('rp-pass2').value;
+  if(!pass||!pass2){ showErr('reset-err','Şifre gerekli'); return; }
+  if(pass !== pass2){ showErr('reset-err','Şifreler eşleşmiyor'); return; }
+  setLoading('reset-btn', true, 'Güncelleniyor…');
+  try {
+    const data = await api('POST','/api/reset-password',{token, password:pass});
+    showOk('reset-ok', data.message + ' 3 saniye içinde giriş sayfasına yönlendiriliyorsunuz…');
+    setTimeout(()=>{ window.location.href='/'; }, 3000);
+  } catch(e) {
+    showErr('reset-err', e.message);
+    setLoading('reset-btn', false);
+    document.getElementById('reset-btn').innerHTML = '<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><polyline points="20 6 9 17 4 12"/></svg> Şifremi Güncelle';
+  }
+}
+
+/* ── LOGOUT ───────────────────────────────────── */
+function doLogout(){
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
+  location.reload();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   APP DATA — API BASED
+═══════════════════════════════════════════════════════════ */
+let DB = {
+  courses: [],
+  att: [],
+  grades: {},
+  nextId: 1
+};
+
+let attToggle = 'Gitti';
+let curWeek = new Date();
+
+async function loadAllData(){
+  try {
+    const [courses, att, grades] = await Promise.all([
+      api('GET','/api/courses'),
+      api('GET','/api/attendance'),
+      api('GET','/api/grades')
+    ]);
+    DB.courses = courses.map(c=>({
+      id:c.id, code:c.code, name:c.name, credit:c.credit,
+      type:c.type, inst:c.instructor, room:c.classroom
+    }));
+    DB.att = att.map(a=>({
+      id:a.id, cid:a.course_id, date:a.date, status:a.status, note:a.note||''
+    }));
+    DB.grades = {};
+    grades.forEach(g=>{
+      DB.grades[g.course_id] = {vize:g.vize, final:g.final};
+    });
+  } catch(e) {
+    console.error('Data load error:', e);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════════════ */
+async function initApp(){
+  const user = JSON.parse(localStorage.getItem('user')||'{}');
+  const sbAv = document.querySelector('.sb-av');
+  const sbName = document.querySelector('.sb-name');
+  const sbId = document.querySelector('.sb-id');
+  if(sbAv && user.name) sbAv.textContent = user.name.charAt(0).toUpperCase();
+  if(sbName && user.name) sbName.textContent = user.name;
+  if(sbId && user.email) sbId.textContent = user.email;
+
+  document.getElementById('today-chip').textContent =
+    new Date().toLocaleDateString('tr-TR',{day:'2-digit',month:'long',year:'numeric'});
+
+  await loadAllData();
+  curWeek = new Date();
+  renderDash();
+}
+
+/* ── API-backed CRUD wrappers ── */
+// Override addAtt to use API
+const _origAddAtt = typeof addAtt !== 'undefined' ? addAtt : null;
+
+async function addAtt(){
+  const cid = parseInt(document.getElementById('att-course').value);
+  const date = document.getElementById('att-date').value;
+  const note = document.getElementById('att-note').value;
+  if(!date){ toast('Tarih seçin!',true); return; }
+  try {
+    const rec = await api('POST','/api/attendance',{course_id:cid, date, status:attToggle, note});
+    DB.att.unshift({id:rec.id, cid:rec.course_id, date:rec.date, status:rec.status, note:rec.note||''});
+    document.getElementById('att-note').value='';
+    renderAttLog();
+    toast('Yoklama kaydedildi');
+  } catch(e){ toast(e.message, true); }
+}
+
+async function deleteAtt(id){
+  try {
+    await api('DELETE','/api/attendance/'+id);
+    DB.att = DB.att.filter(a=>a.id!==id);
+    renderAttLog();
+    toast('Kayıt silindi');
+  } catch(e){ toast(e.message, true); }
+}
+
+async function deleteCourse(id){
+  try {
+    await api('DELETE','/api/courses/'+id);
+    DB.courses = DB.courses.filter(c=>c.id!==id);
+    DB.att = DB.att.filter(a=>a.cid!==id);
+    delete DB.grades[id];
+    closeModal(); renderCourses(); toast('Ders silindi');
+  } catch(e){ toast(e.message, true); }
+}
+
+async function saveCourse(){
+  const name = document.getElementById('nc-n').value.trim();
+  if(!name){ toast('Ders adı gerekli!',true); return; }
+  try {
+    const c = await api('POST','/api/courses',{
+      code:document.getElementById('nc-code').value,
+      name, credit:parseInt(document.getElementById('nc-cr').value)||3,
+      type:document.getElementById('nc-t').value,
+      classroom:document.getElementById('nc-r').value,
+      instructor:document.getElementById('nc-i').value
+    });
+    DB.courses.push({id:c.id,code:c.code,name:c.name,credit:c.credit,type:c.type,inst:c.instructor,room:c.classroom});
+    closeModal(); renderCourses(); toast('Ders eklendi');
+  } catch(e){ toast(e.message, true); }
+}
+
+async function updateCourse(id){
+  try {
+    await api('PUT','/api/courses/'+id,{
+      code:document.getElementById('ec-code').value,
+      name:document.getElementById('ec-n').value.trim(),
+      credit:parseInt(document.getElementById('ec-cr').value),
+      type:document.getElementById('ec-t').value,
+      classroom:document.getElementById('ec-r').value,
+      instructor:document.getElementById('ec-i').value
+    });
+    const c = DB.courses.find(x=>x.id===id);
+    c.code=document.getElementById('ec-code').value;
+    c.name=document.getElementById('ec-n').value.trim();
+    c.credit=parseInt(document.getElementById('ec-cr').value);
+    c.type=document.getElementById('ec-t').value;
+    c.room=document.getElementById('ec-r').value;
+    c.inst=document.getElementById('ec-i').value;
+    closeModal(); renderCourses(); toast('Ders güncellendi');
+  } catch(e){ toast(e.message, true); }
+}
+
+async function saveGrade(){
+  const cid = parseInt(document.getElementById('ng-c').value);
+  const v = parseFloat(document.getElementById('ng-v').value);
+  const f = parseFloat(document.getElementById('ng-f').value);
+  try {
+    await api('POST','/api/grades',{course_id:cid, vize:isNaN(v)?null:v, final:isNaN(f)?null:f});
+    if(!DB.grades[cid]) DB.grades[cid]={vize:null,final:null};
+    if(!isNaN(v)) DB.grades[cid].vize=v;
+    if(!isNaN(f)) DB.grades[cid].final=f;
+    closeModal(); renderNotlar(); toast('Notlar kaydedildi');
+  } catch(e){ toast(e.message, true); }
+}
+
+async function saveEditAtt(id){
+  const a = DB.att.find(x=>x.id===id);
+  const cid = parseInt(document.getElementById('ea-c').value);
+  const date = document.getElementById('ea-d').value;
+  const status = document.getElementById('ea-g').classList.contains('on')?'Gitti':'Gitmedi';
+  const note = document.getElementById('ea-n').value;
+  try {
+    await api('PUT','/api/attendance/'+id,{course_id:cid, date, status, note});
+    a.cid=cid; a.date=date; a.status=status; a.note=note;
+    closeModal(); renderAttLog(); toast('Güncellendi');
+  } catch(e){ toast(e.message, true); }
+}
+
+/* ── CHECK AUTH ON LOAD ─────────────────────── */
+checkResetPage();
+const savedToken = localStorage.getItem('token');
+if(savedToken && window.location.pathname !== '/reset-password'){
+  // Verify token with server
+  fetch('/api/me',{headers:{'Authorization':'Bearer '+savedToken}})
+    .then(r=>{
+      if(r.ok) return r.json();
+      throw new Error('invalid');
+    })
+    .then(user=>{
+      localStorage.setItem('user', JSON.stringify(user));
+      document.getElementById('auth-wrap').classList.add('hidden');
+      stopCanvas();
+      initApp();
+    })
+    .catch(()=>{
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+    });
+}
+
+</script>
+</body>
+</html>

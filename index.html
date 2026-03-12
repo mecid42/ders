@@ -392,300 +392,52 @@ tbody tr:hover td{background:rgba(91,115,245,.04)}
 }
 
 
-/* ═══════════════════════════════════════
-   LOGIN SCREEN — GPU CANVAS
-═══════════════════════════════════════ */
-.login-wrap{
-  position:fixed;inset:0;z-index:9000;
-  display:flex;align-items:center;justify-content:center;
-  background:#04050a;
-  overflow:hidden;
-}
-.login-wrap.hidden{display:none}
-
-#login-canvas{
-  position:absolute;inset:0;width:100%;height:100%;
-  display:block;
-}
-
-.login-glass{
-  position:relative;z-index:10;
-  width:420px;max-width:90vw;
-  background:rgba(13,14,24,0.75);
-  border:1px solid rgba(91,115,245,0.18);
-  border-radius:24px;
-  padding:44px 40px;
-  backdrop-filter:blur(24px);
-  -webkit-backdrop-filter:blur(24px);
-  box-shadow:
-    0 0 0 1px rgba(91,115,245,0.08),
-    0 32px 80px rgba(0,0,0,0.6),
-    0 0 120px rgba(91,115,245,0.08) inset;
-}
-
-.login-glass::before{
-  content:'';
-  position:absolute;top:0;left:40px;right:40px;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(91,115,245,0.6),transparent);
-  border-radius:50%;
-}
-
-.login-glyph{
-  width:56px;height:56px;margin:0 auto 28px;
-  border-radius:16px;
-  background:linear-gradient(135deg,rgba(91,115,245,0.2),rgba(123,143,255,0.1));
-  border:1px solid rgba(91,115,245,0.3);
-  display:flex;align-items:center;justify-content:center;
-  position:relative;
-}
-.login-glyph::after{
-  content:'';position:absolute;inset:-1px;border-radius:17px;
-  background:linear-gradient(135deg,rgba(91,115,245,0.4),transparent,rgba(123,143,255,0.2));
-  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;padding:1px;
-}
-.login-glyph svg{width:26px;height:26px;stroke:rgba(123,143,255,0.9);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-.login-system{
-  text-align:center;margin-bottom:36px;
-}
-.login-system-name{
-  font-family:var(--mono);font-size:11px;font-weight:700;
-  color:rgba(91,115,245,0.8);text-transform:uppercase;letter-spacing:3px;
-  margin-bottom:10px;
-}
-.login-main-title{
-  font-family:var(--mono);font-size:26px;font-weight:800;color:#e4e7f8;
-  line-height:1.2;letter-spacing:-0.5px;margin-bottom:8px;
-}
-.login-main-sub{
-  font-size:12.5px;color:rgba(120,128,168,0.8);line-height:1.6;
-}
-
-.login-divider{
-  height:1px;background:linear-gradient(90deg,transparent,rgba(91,115,245,0.2),transparent);
-  margin:0 0 28px;
-}
-
-.login-field-wrap{position:relative;margin-bottom:14px}
-.login-field-lbl{
-  font-size:10px;font-family:var(--mono);font-weight:700;
-  color:rgba(91,115,245,0.6);text-transform:uppercase;letter-spacing:2px;
-  display:block;margin-bottom:7px;
-}
-.login-field-inp{
-  width:100%;
-  background:rgba(255,255,255,0.03);
-  border:1px solid rgba(91,115,245,0.15);
-  border-radius:12px;
-  color:#e4e7f8;
-  padding:13px 48px 13px 16px;
-  font-family:var(--sans);font-size:14px;
-  outline:none;
-  transition:border-color .2s, background .2s, box-shadow .2s;
-  letter-spacing:0.5px;
-}
-.login-field-inp:focus{
-  border-color:rgba(91,115,245,0.5);
-  background:rgba(91,115,245,0.05);
-  box-shadow:0 0 0 3px rgba(91,115,245,0.08), 0 0 20px rgba(91,115,245,0.05);
-}
-.login-field-inp::placeholder{color:rgba(91,115,245,0.25);letter-spacing:3px}
-.login-eye{
-  position:absolute;right:14px;top:50%;transform:translateY(-50%);
-  background:none;border:none;cursor:pointer;
-  padding:4px;color:rgba(91,115,245,0.4);transition:color .15s;
-}
-.login-eye:hover{color:rgba(91,115,245,0.8)}
-.login-eye svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
-
-.login-action{
-  width:100%;padding:13px 16px;
-  border-radius:12px;border:none;
-  background:linear-gradient(135deg,#5b73f5,#7b5fff);
-  color:white;cursor:pointer;
-  font-family:var(--mono);font-size:13px;font-weight:700;
-  letter-spacing:1px;text-transform:uppercase;
-  transition:all .2s;
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  margin-top:6px;
-  position:relative;overflow:hidden;
-}
-.login-action::before{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(255,255,255,0.1),transparent);
-  opacity:0;transition:opacity .2s;
-}
-.login-action:hover::before{opacity:1}
-.login-action:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(91,115,245,0.4),0 2px 8px rgba(0,0,0,0.4)}
-.login-action:active{transform:translateY(0)}
-.login-action svg{width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.login-action.loading{opacity:0.7;pointer-events:none}
-
-.login-err-msg{
-  background:rgba(232,93,110,0.08);
-  border:1px solid rgba(232,93,110,0.2);
-  border-radius:10px;padding:10px 14px;
-  font-size:12px;color:#e85d6e;
-  margin-bottom:14px;display:none;
-  font-family:var(--mono);
-  animation:shake .4s ease;
-}
-.login-err-msg.show{display:block}
-@keyframes shake{
-  0%,100%{transform:translateX(0)}
-  20%{transform:translateX(-6px)}
-  40%{transform:translateX(6px)}
-  60%{transform:translateX(-4px)}
-  80%{transform:translateX(4px)}
-}
-
-.login-status{
-  margin-top:20px;display:flex;align-items:center;justify-content:center;gap:8px;
-  font-size:10.5px;font-family:var(--mono);color:rgba(61,68,104,0.8);
-}
-.login-status-dot{
-  width:5px;height:5px;border-radius:50%;
-  background:rgba(52,201,123,0.6);
-  animation:pulse 2.5s infinite;
-}
-
-.logout-btn{
-  background:transparent;border:none;cursor:pointer;
-  font-family:var(--mono);font-size:10px;color:var(--t3);
-  display:flex;align-items:center;gap:5px;padding:4px 8px;
-  border-radius:6px;transition:color .12s;
-}
-.logout-btn:hover{color:var(--red)}
-.logout-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-
-
-/* ═══ AUTH SCREENS ═══════════════════════════════════════ */
-.auth-wrap{
-  position:fixed;inset:0;z-index:9000;
-  display:flex;align-items:center;justify-content:center;
-  background:#04050a;overflow:hidden;
-}
-.auth-wrap.hidden{display:none}
-#auth-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-
-.auth-glass{
-  position:relative;z-index:100;isolation:isolate;
-  width:440px;max-width:92vw;
-  background:#0d0e1a;
-  border:1px solid rgba(91,115,245,0.22);
-  border-top:1px solid rgba(91,115,245,0.45);
-  border-radius:24px;padding:40px 38px;
-  box-shadow:0 32px 80px rgba(0,0,0,0.65);
-}
-.auth-glyph{
-  width:52px;height:52px;margin:0 auto 24px;border-radius:15px;
-  background:linear-gradient(135deg,rgba(91,115,245,0.18),rgba(123,143,255,0.08));
-  border:1px solid rgba(91,115,245,0.28);
-  display:flex;align-items:center;justify-content:center;
-}
-.auth-glyph svg{width:24px;height:24px;stroke:rgba(123,143,255,0.85);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-.auth-tabs{
-  display:flex;border-radius:10px;overflow:visible;
-  border:1px solid rgba(91,115,245,0.15);
-  margin-bottom:28px;background:rgba(255,255,255,0.03);
-}
-.auth-tab{
-  flex:1;padding:11px 6px;background:transparent;border:none;
-  font-family:var(--mono);font-size:11px;font-weight:700;
-  color:rgba(120,128,168,0.8);cursor:pointer;
-  text-transform:uppercase;letter-spacing:1px;transition:all .15s;
-  -webkit-tap-highlight-color:transparent;
-  pointer-events:all;
-}
-.auth-tab.on{background:rgba(91,115,245,0.15);color:rgba(123,143,255,0.95)}
-
-.auth-screen{display:none}.auth-screen.on{display:block}
-
-.auth-title{
-  font-family:var(--mono);font-size:20px;font-weight:800;
-  color:#e4e7f8;margin-bottom:6px;
-}
-.auth-sub{font-size:13px;color:rgba(120,128,168,0.8);margin-bottom:24px;line-height:1.6}
-
-.af{margin-bottom:14px}
-.al{font-size:10px;font-family:var(--mono);font-weight:700;color:rgba(91,115,245,0.55);
-  text-transform:uppercase;letter-spacing:2px;display:block;margin-bottom:6px}
-.ai{
-  width:100%;background:rgba(255,255,255,0.025);
-  border:1px solid rgba(91,115,245,0.13);border-radius:11px;
-  color:#e4e7f8;padding:12px 40px 12px 14px;
-  font-family:var(--sans);font-size:13.5px;outline:none;
-  transition:border-color .18s,background .18s,box-shadow .18s;
-}
-.ai:focus{border-color:rgba(91,115,245,0.45);background:rgba(91,115,245,0.04);box-shadow:0 0 0 3px rgba(91,115,245,0.07)}
-.ai::placeholder{color:rgba(91,115,245,0.2)}
+/* ═══ AUTH ═══════════════════════════════════ */
+.auth-wrap{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:#050609}
+.auth-wrap.hidden{display:none!important}
+#auth-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.auth-glass{position:relative;z-index:2;width:420px;max-width:92vw;background:#0d0e1a;border:1px solid #2a3060;border-top:2px solid #5b73f5;border-radius:20px;padding:36px 34px}
+.auth-glyph{width:48px;height:48px;margin:0 auto 22px;border-radius:13px;background:#111428;border:1px solid #2a3060;display:flex;align-items:center;justify-content:center}
+.auth-glyph svg{width:22px;height:22px;stroke:#7b8fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.auth-tabs{display:flex;border-radius:8px;border:1px solid #1e2240;margin-bottom:24px;background:#080910;overflow:hidden;position:relative;z-index:3}
+.auth-tab{flex:1;padding:10px 8px;background:transparent;border:none;font-family:var(--mono);font-size:11px;font-weight:700;color:#5a6080;cursor:pointer;text-transform:uppercase;letter-spacing:1px;transition:all .15s;position:relative;z-index:3}
+.auth-tab:hover{color:#9aa0c0}
+.auth-tab.on{background:#1a1e38;color:#8899ff}
+.auth-screen{display:none!important}
+.auth-screen.on{display:block!important}
+.auth-title{font-family:var(--mono);font-size:19px;font-weight:800;color:#e4e7f8;margin-bottom:5px}
+.auth-sub{font-size:12.5px;color:#606880;margin-bottom:20px;line-height:1.6}
+.af{margin-bottom:13px}
+.al{font-size:10px;font-family:var(--mono);font-weight:700;color:#4a5070;text-transform:uppercase;letter-spacing:2px;display:block;margin-bottom:5px}
+.ai{width:100%;background:#080910;border:1px solid #1e2240;border-radius:9px;color:#e4e7f8;padding:11px 38px 11px 13px;font-family:var(--sans);font-size:13.5px;outline:none;transition:border-color .15s;box-sizing:border-box}
+.ai:focus{border-color:#5b73f5}
+.ai::placeholder{color:#2a3050}
 .ai-wrap{position:relative}
-.ai-eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);
-  background:none;border:none;cursor:pointer;padding:4px;
-  color:rgba(91,115,245,0.35);transition:color .12s}
-.ai-eye:hover{color:rgba(91,115,245,0.75)}
+.ai-eye{position:absolute;right:11px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;padding:4px;color:#3a4060}
+.ai-eye:hover{color:#7b8fff}
 .ai-eye svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
-
-.auth-btn{
-  width:100%;padding:12px 16px;border-radius:11px;border:none;
-  background:linear-gradient(135deg,#5b73f5,#7b5fff);
-  color:white;cursor:pointer;font-family:var(--mono);
-  font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
-  transition:all .18s;display:flex;align-items:center;justify-content:center;gap:9px;
-  margin-top:6px;position:relative;overflow:hidden;
-}
-.auth-btn::before{content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(255,255,255,0.09),transparent);opacity:0;transition:opacity .18s}
-.auth-btn:hover::before{opacity:1}
-.auth-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(91,115,245,0.38)}
-.auth-btn:active{transform:translateY(0)}
-.auth-btn.loading{opacity:0.65;pointer-events:none}
+.auth-btn{width:100%;padding:12px;border-radius:9px;border:none;background:linear-gradient(135deg,#5b73f5,#7b5fff);color:white;cursor:pointer;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;position:relative;z-index:3}
+.auth-btn:hover{opacity:.9;transform:translateY(-1px)}
+.auth-btn.loading{opacity:.6;pointer-events:none}
 .auth-btn svg{width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-
-.auth-err{
-  background:rgba(232,93,110,0.07);border:1px solid rgba(232,93,110,0.2);
-  border-radius:9px;padding:9px 13px;font-size:12px;color:#e85d6e;
-  margin-bottom:13px;display:none;font-family:var(--mono);
-  animation:ashake .38s ease;
-}
+.auth-err{background:rgba(232,93,110,.08);border:1px solid rgba(232,93,110,.2);border-radius:8px;padding:9px 12px;font-size:12px;color:#e85d6e;margin-bottom:12px;display:none;font-family:var(--mono)}
 .auth-err.show{display:block}
-.auth-ok{
-  background:rgba(52,201,123,0.07);border:1px solid rgba(52,201,123,0.2);
-  border-radius:9px;padding:9px 13px;font-size:12px;color:#34c97b;
-  margin-bottom:13px;display:none;font-family:var(--mono);
-}
+.auth-ok{background:rgba(52,201,123,.08);border:1px solid rgba(52,201,123,.2);border-radius:8px;padding:9px 12px;font-size:12px;color:#34c97b;margin-bottom:12px;display:none;font-family:var(--mono)}
 .auth-ok.show{display:block}
-@keyframes ashake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
-
-.auth-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(91,115,245,0.15),transparent);margin:20px 0}
-.auth-forgot{background:none;border:none;cursor:pointer;font-size:12px;
-  color:rgba(91,115,245,0.5);font-family:var(--mono);transition:color .12s;padding:0;margin-top:10px;display:block;width:100%;text-align:right}
-.auth-forgot:hover{color:rgba(123,143,255,0.8)}
-
-.auth-status{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;
-  font-size:10px;font-family:var(--mono);color:rgba(61,68,104,0.7)}
-.auth-dot{width:5px;height:5px;border-radius:50%;background:rgba(52,201,123,0.6);animation:pulse 2.5s infinite}
-
-/* Reset password page */
-.reset-page{display:none;position:fixed;inset:0;z-index:9500;
-  background:#04050a;align-items:center;justify-content:center}
+.auth-divider{height:1px;background:#1a1e30;margin:16px 0}
+.auth-forgot{background:none;border:none;cursor:pointer;font-size:11px;color:#3a4570;font-family:var(--mono);padding:0;margin-top:8px;display:block;width:100%;text-align:right;transition:color .12s;position:relative;z-index:3}
+.auth-forgot:hover{color:#7b8fff}
+.auth-status{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:10px;font-family:var(--mono);color:#282e48}
+.auth-dot{width:5px;height:5px;border-radius:50%;background:rgba(52,201,123,.6);animation:pulse 2.5s infinite}
+.reset-page{display:none;position:fixed;inset:0;z-index:9500;background:#050609;align-items:center;justify-content:center}
 .reset-page.show{display:flex}
-
-/* Logout btn */
-.logout-btn{background:transparent;border:none;cursor:pointer;font-family:var(--mono);
-  font-size:10px;color:var(--t3);display:flex;align-items:center;gap:5px;
-  padding:4px 8px;border-radius:6px;transition:color .12s}
+.logout-btn{background:transparent;border:none;cursor:pointer;font-family:var(--mono);font-size:10px;color:var(--t3);display:flex;align-items:center;gap:5px;padding:4px 8px;border-radius:6px;transition:color .12s}
 .logout-btn:hover{color:var(--red)}
 .logout-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 </style>
 </head>
 <body>
-
 <!-- ═══ AUTH WRAP ════════════════════════════════════════════ -->
 <div class="auth-wrap" id="auth-wrap">
   <canvas id="auth-canvas"></canvas>
@@ -693,13 +445,10 @@ tbody tr:hover td{background:rgba(91,115,245,.04)}
     <div class="auth-glyph">
       <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
     </div>
-
-    <!-- TABS -->
     <div class="auth-tabs">
       <button class="auth-tab on" id="tab-login" onclick="switchTab('login')">Giriş Yap</button>
       <button class="auth-tab" id="tab-register" onclick="switchTab('register')">Kayıt Ol</button>
     </div>
-
     <!-- LOGIN -->
     <div class="auth-screen on" id="screen-login">
       <div class="auth-title">Hoş Geldiniz</div>
@@ -711,19 +460,15 @@ tbody tr:hover td{background:rgba(91,115,245,.04)}
       <div class="af"><label class="al">Şifre</label>
         <div class="ai-wrap">
           <input type="password" class="ai" id="l-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
-          <button class="ai-eye" onclick="toggleVis('l-pass',this)" tabindex="-1">
-            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
+          <button class="ai-eye" onclick="toggleVis('l-pass',this)" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
       </div>
       <button class="auth-forgot" onclick="switchTab('forgot')">Şifremi unuttum</button>
       <button class="auth-btn" id="login-btn" onclick="doLogin()">
-        <svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-        Giriş Yap
+        <svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>Giriş Yap
       </button>
       <div class="auth-status"><div class="auth-dot"></div>Güvenli bağlantı aktif</div>
     </div>
-
     <!-- REGISTER -->
     <div class="auth-screen" id="screen-register">
       <div class="auth-title">Hesap Oluştur</div>
@@ -738,45 +483,36 @@ tbody tr:hover td{background:rgba(91,115,245,.04)}
       </div>
       <div class="af"><label class="al">Şifre</label>
         <div class="ai-wrap">
-          <input type="password" class="ai" id="r-pass" placeholder="En az 6 karakter">
-          <button class="ai-eye" onclick="toggleVis('r-pass',this)" tabindex="-1">
-            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
+          <input type="password" class="ai" id="r-pass" placeholder="En az 6 karakter" onkeydown="if(event.key==='Enter')doRegister()">
+          <button class="ai-eye" onclick="toggleVis('r-pass',this)" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
       </div>
       <button class="auth-btn" id="reg-btn" onclick="doRegister()">
-        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-        Kayıt Ol
+        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>Kayıt Ol
       </button>
     </div>
-
     <!-- FORGOT -->
     <div class="auth-screen" id="screen-forgot">
       <div class="auth-title">Şifremi Unuttum</div>
-      <div class="auth-sub">E-postanıza şifre sıfırlama linki gönderilecek.</div>
+      <div class="auth-sub">E-postanıza sıfırlama linki gönderilecek.</div>
       <div class="auth-err" id="forgot-err"></div>
       <div class="auth-ok" id="forgot-ok"></div>
       <div class="af"><label class="al">E-Posta</label>
         <input type="email" class="ai" id="f-email" placeholder="Kayıtlı e-posta adresiniz" onkeydown="if(event.key==='Enter')doForgot()">
       </div>
       <button class="auth-btn" id="forgot-btn" onclick="doForgot()">
-        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        Link Gönder
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Link Gönder
       </button>
       <div class="auth-divider"></div>
-      <button class="auth-forgot" onclick="switchTab('login')">Giriş sayfasına dön</button>
+      <button class="auth-forgot" onclick="switchTab('login')">← Giriş sayfasına dön</button>
     </div>
-
   </div>
 </div>
 
-<!-- RESET PASSWORD PAGE (URL: /reset-password?token=...) -->
 <div class="reset-page" id="reset-page">
-  <canvas id="auth-canvas2" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
-  <div class="auth-glass" style="position:relative;z-index:10">
-    <div class="auth-glyph">
-      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-    </div>
+  <canvas id="auth-canvas2" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1"></canvas>
+  <div class="auth-glass" style="z-index:2">
+    <div class="auth-glyph"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
     <div class="auth-title">Yeni Şifre Belirle</div>
     <div class="auth-sub">Hesabınız için yeni şifrenizi girin.</div>
     <div class="auth-err" id="reset-err"></div>
@@ -784,17 +520,14 @@ tbody tr:hover td{background:rgba(91,115,245,.04)}
     <div class="af"><label class="al">Yeni Şifre</label>
       <div class="ai-wrap">
         <input type="password" class="ai" id="rp-pass" placeholder="En az 6 karakter">
-        <button class="ai-eye" onclick="toggleVis('rp-pass',this)" tabindex="-1">
-          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-        </button>
+        <button class="ai-eye" onclick="toggleVis('rp-pass',this)" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
       </div>
     </div>
     <div class="af"><label class="al">Şifre Tekrar</label>
       <input type="password" class="ai" id="rp-pass2" placeholder="Şifrenizi tekrar girin" onkeydown="if(event.key==='Enter')doResetPass()">
     </div>
     <button class="auth-btn" id="reset-btn" onclick="doResetPass()">
-      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-      Şifremi Güncelle
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Şifremi Güncelle
     </button>
   </div>
 </div>
@@ -1719,167 +1452,132 @@ function toast(msg,err=false){
   setTimeout(()=>t.remove(),2300);
 }
 
-/* ═══════════════════════════════════════════════════════════
-   AUTH — Canvas Particle Background
-═══════════════════════════════════════════════════════════ */
-function startCanvas(canvasId){
-  const canvas = document.getElementById(canvasId);
-  if(!canvas) return ()=>{};
-  const ctx = canvas.getContext('2d');
-  let W, H, particles = [], animId;
-  function resize(){ W=canvas.width=canvas.offsetWidth||window.innerWidth; H=canvas.height=canvas.offsetHeight||window.innerHeight; }
-  function P(){
-    this.x=Math.random()*W; this.y=Math.random()*H;
-    this.r=Math.random()*1.4+0.3; this.vx=(Math.random()-.5)*.3; this.vy=(Math.random()-.5)*.3;
-    this.a=Math.random()*.45+.08; this.t=Math.random()*Math.PI*2; this.ts=Math.random()*.02+.005;
-    this.h=220+Math.random()*40;
-  }
+/* ═══ AUTH JS ═══════════════════════════════════════════════ */
+function startCanvas(id){
+  const c=document.getElementById(id);if(!c)return()=>{};
+  const ctx=c.getContext('2d');let W,H,pts=[],aid;
+  function resize(){W=c.width=c.offsetWidth||innerWidth;H=c.height=c.offsetHeight||innerHeight;}
+  function P(){this.x=Math.random()*W;this.y=Math.random()*H;this.r=Math.random()*1.3+.3;this.vx=(Math.random()-.5)*.3;this.vy=(Math.random()-.5)*.3;this.a=Math.random()*.4+.1;this.t=Math.random()*6.28;this.ts=Math.random()*.02+.005;this.h=220+Math.random()*40;}
   let mx=0,my=0;
-  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
-  function init(){ resize(); particles=[]; const n=Math.min(160,Math.floor((W*H)/9000)); for(let i=0;i<n;i++) particles.push(new P()); }
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  function init(){resize();pts=[];const n=Math.min(150,Math.floor(W*H/9000));for(let i=0;i<n;i++)pts.push(new P());}
   function draw(){
     ctx.clearRect(0,0,W,H);
     const bg=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.8);
-    bg.addColorStop(0,'#0c0e1a'); bg.addColorStop(1,'#04050a');
-    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
-    const mg=ctx.createRadialGradient(mx,my,0,mx,my,280);
-    mg.addColorStop(0,'rgba(91,115,245,0.06)'); mg.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.fillStyle=mg; ctx.fillRect(0,0,W,H);
-    for(let i=0;i<particles.length;i++){
-      for(let j=i+1;j<particles.length;j++){
-        const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
-        const d=Math.sqrt(dx*dx+dy*dy);
-        if(d<110){ ctx.beginPath(); ctx.moveTo(particles[i].x,particles[i].y); ctx.lineTo(particles[j].x,particles[j].y);
-          ctx.strokeStyle=`rgba(91,115,245,${(1-d/110)*.1})`; ctx.lineWidth=.5; ctx.stroke(); }
-      }
+    bg.addColorStop(0,'#0c0e1a');bg.addColorStop(1,'#04050a');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    const mg=ctx.createRadialGradient(mx,my,0,mx,my,260);
+    mg.addColorStop(0,'rgba(91,115,245,.06)');mg.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=mg;ctx.fillRect(0,0,W,H);
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<110){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(91,115,245,${(1-d/110)*.1})`;ctx.lineWidth=.5;ctx.stroke();}
     }
-    for(const p of particles){
-      p.t+=p.ts; const a=p.a*(0.7+0.3*Math.sin(p.t));
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle=`hsla(${p.h},80%,75%,${a})`; ctx.fill();
-      const dx=p.x-mx, dy=p.y-my, d=Math.sqrt(dx*dx+dy*dy);
-      if(d<90){ const f=(90-d)/90; p.vx+=dx/d*f*.35; p.vy+=dy/d*f*.35; }
-      p.vx*=.98; p.vy*=.98; p.x+=p.vx; p.y+=p.vy;
-      if(p.x<-10)p.x=W+10; if(p.x>W+10)p.x=-10;
-      if(p.y<-10)p.y=H+10; if(p.y>H+10)p.y=-10;
+    for(const p of pts){
+      p.t+=p.ts;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fillStyle=`hsla(${p.h},80%,75%,${p.a*(0.7+0.3*Math.sin(p.t))})`;ctx.fill();
+      const dx=p.x-mx,dy=p.y-my,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<90){const f=(90-d)/90;p.vx+=dx/d*f*.3;p.vy+=dy/d*f*.3;}
+      p.vx*=.98;p.vy*=.98;p.x+=p.vx;p.y+=p.vy;
+      if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;if(p.y<-10)p.y=H+10;if(p.y>H+10)p.y=-10;
     }
-    for(let y=0;y<H;y+=4){ ctx.fillStyle='rgba(0,0,0,0.012)'; ctx.fillRect(0,y,W,2); }
-    animId=requestAnimationFrame(draw);
+    aid=requestAnimationFrame(draw);
   }
-  window.addEventListener('resize',init);
-  init(); draw();
-  return ()=>{ if(animId) cancelAnimationFrame(animId); };
+  window.addEventListener('resize',init);init();draw();
+  return()=>{if(aid)cancelAnimationFrame(aid);};
 }
 
-let stopCanvas = startCanvas('auth-canvas');
+let stopCanvas=startCanvas('auth-canvas');
 
-/* ── Tab switching ───────────────────────────── */
 function switchTab(tab){
   ['login','register','forgot'].forEach(t=>{
-    document.getElementById('screen-'+t).classList.toggle('on', t===tab);
-    const tabEl = document.getElementById('tab-'+t);
-    if(tabEl) tabEl.classList.toggle('on', t===tab);
+    document.getElementById('screen-'+t).classList.toggle('on',t===tab);
+    const el=document.getElementById('tab-'+t);if(el)el.classList.toggle('on',t===tab);
   });
   ['login-err','reg-err','reg-ok','forgot-err','forgot-ok'].forEach(id=>{
-    const el=document.getElementById(id); if(el){el.classList.remove('show');}
+    const el=document.getElementById(id);if(el)el.classList.remove('show');
   });
 }
 
-/* ── Password visibility toggle ─────────────── */
-function toggleVis(inputId, btn){
-  const inp = document.getElementById(inputId);
-  const show = inp.type === 'password';
-  inp.type = show ? 'text' : 'password';
-  btn.querySelector('svg').innerHTML = show
-    ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
-    : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+function toggleVis(id,btn){
+  const inp=document.getElementById(id);const show=inp.type==='password';
+  inp.type=show?'text':'password';
+  btn.querySelector('svg').innerHTML=show
+    ?'<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+    :'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
 }
 
-function setLoading(btnId, loading, txt){
-  const btn = document.getElementById(btnId);
-  if(!btn) return;
-  btn.classList.toggle('loading', loading);
-  if(txt) btn.textContent = txt;
-}
+function setLoading(id,v,txt){const b=document.getElementById(id);if(!b)return;b.classList.toggle('loading',v);if(txt)b.textContent=txt;}
+function showErr(id,msg){const el=document.getElementById(id);if(el){el.textContent=msg;el.classList.add('show');}}
+function showOk(id,msg){const el=document.getElementById(id);if(el){el.textContent=msg;el.classList.add('show');}}
+function hideMsg(id){const el=document.getElementById(id);if(el)el.classList.remove('show');}
 
-function showErr(id, msg){ const el=document.getElementById(id); el.textContent=msg; el.classList.add('show'); }
-function showOk(id, msg){ const el=document.getElementById(id); el.textContent=msg; el.classList.add('show'); }
-function hideMsg(id){ const el=document.getElementById(id); if(el) el.classList.remove('show'); }
-
-/* ── API helper ──────────────────────────────── */
-async function api(method, url, body){
-  const opts = { method, headers: {'Content-Type':'application/json'} };
-  const token = localStorage.getItem('token');
-  if(token) opts.headers['Authorization'] = 'Bearer ' + token;
-  if(body) opts.body = JSON.stringify(body);
-  const res = await fetch(url, opts);
-  const data = await res.json();
-  if(!res.ok) throw new Error(data.error || 'Hata oluştu');
+async function api(method,url,body){
+  const opts={method,headers:{'Content-Type':'application/json'}};
+  const token=localStorage.getItem('token');
+  if(token)opts.headers['Authorization']='Bearer '+token;
+  if(body)opts.body=JSON.stringify(body);
+  const res=await fetch(url,opts);
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.error||'Hata oluştu');
   return data;
 }
 
-/* ── LOGIN ────────────────────────────────────── */
 async function doLogin(){
   hideMsg('login-err');
-  const email = document.getElementById('l-email').value.trim();
-  const pass = document.getElementById('l-pass').value;
-  if(!email||!pass){ showErr('login-err','E-posta ve şifre gerekli'); return; }
-  setLoading('login-btn', true, 'Giriş yapılıyor…');
-  try {
-    const data = await api('POST','/api/login',{email, password:pass});
-    localStorage.setItem('token', data.token);
-    localStorage.setItem('user', JSON.stringify(data.user));
-    document.getElementById('auth-wrap').style.transition='opacity .45s';
-    document.getElementById('auth-wrap').style.opacity='0';
-    setTimeout(()=>{ document.getElementById('auth-wrap').classList.add('hidden'); stopCanvas(); initApp(); }, 450);
-  } catch(e) {
-    showErr('login-err', e.message);
-    setLoading('login-btn', false);
-    document.getElementById('login-btn').innerHTML = '<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> Giriş Yap';
+  const email=document.getElementById('l-email').value.trim();
+  const pass=document.getElementById('l-pass').value;
+  if(!email||!pass){showErr('login-err','E-posta ve şifre gerekli');return;}
+  setLoading('login-btn',true,'Giriş yapılıyor…');
+  try{
+    const data=await api('POST','/api/login',{email,password:pass});
+    localStorage.setItem('token',data.token);
+    localStorage.setItem('user',JSON.stringify(data.user));
+    const wrap=document.getElementById('auth-wrap');
+    wrap.style.transition='opacity .4s';wrap.style.opacity='0';
+    setTimeout(()=>{wrap.classList.add('hidden');stopCanvas();initApp();},400);
+  }catch(e){
+    showErr('login-err',e.message);
+    setLoading('login-btn',false);
+    document.getElementById('login-btn').innerHTML='<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>Giriş Yap';
   }
 }
 
-/* ── REGISTER ─────────────────────────────────── */
 async function doRegister(){
-  hideMsg('reg-err'); hideMsg('reg-ok');
-  const name = document.getElementById('r-name').value.trim();
-  const email = document.getElementById('r-email').value.trim();
-  const pass = document.getElementById('r-pass').value;
-  if(!name||!email||!pass){ showErr('reg-err','Tüm alanlar zorunlu'); return; }
-  setLoading('reg-btn', true, 'Kayıt oluşturuluyor…');
-  try {
-    const data = await api('POST','/api/register',{name, email, password:pass});
-    localStorage.setItem('token', data.token);
-    localStorage.setItem('user', JSON.stringify(data.user));
-    document.getElementById('auth-wrap').style.transition='opacity .45s';
-    document.getElementById('auth-wrap').style.opacity='0';
-    setTimeout(()=>{ document.getElementById('auth-wrap').classList.add('hidden'); stopCanvas(); initApp(); }, 450);
-  } catch(e) {
-    showErr('reg-err', e.message);
-    setLoading('reg-btn', false);
-    document.getElementById('reg-btn').innerHTML = '<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg> Kayıt Ol';
+  hideMsg('reg-err');hideMsg('reg-ok');
+  const name=document.getElementById('r-name').value.trim();
+  const email=document.getElementById('r-email').value.trim();
+  const pass=document.getElementById('r-pass').value;
+  if(!name||!email||!pass){showErr('reg-err','Tüm alanlar zorunlu');return;}
+  setLoading('reg-btn',true,'Kayıt oluşturuluyor…');
+  try{
+    const data=await api('POST','/api/register',{name,email,password:pass});
+    localStorage.setItem('token',data.token);
+    localStorage.setItem('user',JSON.stringify(data.user));
+    const wrap=document.getElementById('auth-wrap');
+    wrap.style.transition='opacity .4s';wrap.style.opacity='0';
+    setTimeout(()=>{wrap.classList.add('hidden');stopCanvas();initApp();},400);
+  }catch(e){
+    showErr('reg-err',e.message);
+    setLoading('reg-btn',false);
+    document.getElementById('reg-btn').innerHTML='<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>Kayıt Ol';
   }
 }
 
-/* ── FORGOT PASSWORD ──────────────────────────── */
 async function doForgot(){
-  hideMsg('forgot-err'); hideMsg('forgot-ok');
-  const email = document.getElementById('f-email').value.trim();
-  if(!email){ showErr('forgot-err','E-posta gerekli'); return; }
-  setLoading('forgot-btn', true, 'Gönderiliyor…');
-  try {
-    const data = await api('POST','/api/forgot-password',{email});
-    showOk('forgot-ok', data.message);
-  } catch(e) {
-    showErr('forgot-err', e.message);
-  }
-  setLoading('forgot-btn', false);
-  document.getElementById('forgot-btn').innerHTML = '<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Link Gönder';
+  hideMsg('forgot-err');hideMsg('forgot-ok');
+  const email=document.getElementById('f-email').value.trim();
+  if(!email){showErr('forgot-err','E-posta gerekli');return;}
+  setLoading('forgot-btn',true,'Gönderiliyor…');
+  try{
+    const data=await api('POST','/api/forgot-password',{email});
+    showOk('forgot-ok',data.message);
+  }catch(e){showErr('forgot-err',e.message);}
+  setLoading('forgot-btn',false);
+  document.getElementById('forgot-btn').innerHTML='<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Link Gönder';
 }
 
-/* ── RESET PASSWORD (token page) ──────────────── */
 function checkResetPage(){
-  if(window.location.pathname === '/reset-password'){
+  if(window.location.pathname==='/reset-password'){
     document.getElementById('auth-wrap').classList.add('hidden');
     document.getElementById('reset-page').classList.add('show');
     startCanvas('auth-canvas2');
@@ -1887,207 +1585,107 @@ function checkResetPage(){
 }
 
 async function doResetPass(){
-  hideMsg('reset-err'); hideMsg('reset-ok');
-  const token = new URLSearchParams(window.location.search).get('token');
-  const pass = document.getElementById('rp-pass').value;
-  const pass2 = document.getElementById('rp-pass2').value;
-  if(!pass||!pass2){ showErr('reset-err','Şifre gerekli'); return; }
-  if(pass !== pass2){ showErr('reset-err','Şifreler eşleşmiyor'); return; }
-  setLoading('reset-btn', true, 'Güncelleniyor…');
-  try {
-    const data = await api('POST','/api/reset-password',{token, password:pass});
-    showOk('reset-ok', data.message + ' 3 saniye içinde giriş sayfasına yönlendiriliyorsunuz…');
-    setTimeout(()=>{ window.location.href='/'; }, 3000);
-  } catch(e) {
-    showErr('reset-err', e.message);
-    setLoading('reset-btn', false);
-    document.getElementById('reset-btn').innerHTML = '<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><polyline points="20 6 9 17 4 12"/></svg> Şifremi Güncelle';
+  hideMsg('reset-err');hideMsg('reset-ok');
+  const token=new URLSearchParams(window.location.search).get('token');
+  const pass=document.getElementById('rp-pass').value;
+  const pass2=document.getElementById('rp-pass2').value;
+  if(!pass||!pass2){showErr('reset-err','Şifre gerekli');return;}
+  if(pass!==pass2){showErr('reset-err','Şifreler eşleşmiyor');return;}
+  setLoading('reset-btn',true,'Güncelleniyor…');
+  try{
+    const data=await api('POST','/api/reset-password',{token,password:pass});
+    showOk('reset-ok',data.message+' 3 saniye içinde giriş sayfasına yönlendiriliyorsunuz…');
+    setTimeout(()=>{window.location.href='/';},3000);
+  }catch(e){
+    showErr('reset-err',e.message);
+    setLoading('reset-btn',false);
+    document.getElementById('reset-btn').innerHTML='<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><polyline points="20 6 9 17 4 12"/></svg>Şifremi Güncelle';
   }
 }
 
-/* ── LOGOUT ───────────────────────────────────── */
-function doLogout(){
-  localStorage.removeItem('token');
-  localStorage.removeItem('user');
-  location.reload();
-}
+function doLogout(){localStorage.removeItem('token');localStorage.removeItem('user');location.reload();}
 
-/* ═══════════════════════════════════════════════════════════
-   APP DATA — API BASED
-═══════════════════════════════════════════════════════════ */
-let DB = {
-  courses: [],
-  att: [],
-  grades: {},
-  nextId: 1
-};
-
-let attToggle = 'Gitti';
-let curWeek = new Date();
+/* ═══ APP DATA ══════════════════════════════════════════════ */
+let DB={courses:[],att:[],grades:{}};
+let attToggle='Gitti';
+let curWeek=new Date();
 
 async function loadAllData(){
-  try {
-    const [courses, att, grades] = await Promise.all([
-      api('GET','/api/courses'),
-      api('GET','/api/attendance'),
-      api('GET','/api/grades')
-    ]);
-    DB.courses = courses.map(c=>({
-      id:c.id, code:c.code, name:c.name, credit:c.credit,
-      type:c.type, inst:c.instructor, room:c.classroom
-    }));
-    DB.att = att.map(a=>({
-      id:a.id, cid:a.course_id, date:a.date, status:a.status, note:a.note||''
-    }));
-    DB.grades = {};
-    grades.forEach(g=>{
-      DB.grades[g.course_id] = {vize:g.vize, final:g.final};
-    });
-  } catch(e) {
-    console.error('Data load error:', e);
-  }
+  try{
+    const [courses,att,grades]=await Promise.all([api('GET','/api/courses'),api('GET','/api/attendance'),api('GET','/api/grades')]);
+    DB.courses=courses.map(c=>({id:c.id,code:c.code,name:c.name,credit:c.credit,type:c.type,inst:c.instructor,room:c.classroom}));
+    DB.att=att.map(a=>({id:a.id,cid:a.course_id,date:a.date,status:a.status,note:a.note||''}));
+    DB.grades={};
+    grades.forEach(g=>{DB.grades[g.course_id]={vize:g.vize,final:g.final};});
+  }catch(e){console.error('Data load error:',e);}
 }
 
-/* ═══════════════════════════════════════════════════════════
-   INIT
-═══════════════════════════════════════════════════════════ */
+/* ═══ CRUD WRAPPERS ════════════════════════════════════════ */
+async function addAtt(){
+  const cid=parseInt(document.getElementById('att-course').value);
+  const date=document.getElementById('att-date').value;
+  const note=document.getElementById('att-note').value;
+  if(!date){toast('Tarih seçin!',true);return;}
+  try{const rec=await api('POST','/api/attendance',{course_id:cid,date,status:attToggle,note});DB.att.unshift({id:rec.id,cid:rec.course_id,date:rec.date,status:rec.status,note:rec.note||''});document.getElementById('att-note').value='';renderAttLog();toast('Yoklama kaydedildi');}
+  catch(e){toast(e.message,true);}
+}
+async function deleteAtt(id){
+  try{await api('DELETE','/api/attendance/'+id);DB.att=DB.att.filter(a=>a.id!==id);renderAttLog();toast('Kayıt silindi');}
+  catch(e){toast(e.message,true);}
+}
+async function deleteCourse(id){
+  try{await api('DELETE','/api/courses/'+id);DB.courses=DB.courses.filter(c=>c.id!==id);DB.att=DB.att.filter(a=>a.cid!==id);delete DB.grades[id];closeModal();renderCourses();toast('Ders silindi');}
+  catch(e){toast(e.message,true);}
+}
+async function saveCourse(){
+  const name=document.getElementById('nc-n').value.trim();
+  if(!name){toast('Ders adı gerekli!',true);return;}
+  try{const c=await api('POST','/api/courses',{code:document.getElementById('nc-code').value,name,credit:parseInt(document.getElementById('nc-cr').value)||3,type:document.getElementById('nc-t').value,classroom:document.getElementById('nc-r').value,instructor:document.getElementById('nc-i').value});DB.courses.push({id:c.id,code:c.code,name:c.name,credit:c.credit,type:c.type,inst:c.instructor,room:c.classroom});closeModal();renderCourses();toast('Ders eklendi');}
+  catch(e){toast(e.message,true);}
+}
+async function updateCourse(id){
+  try{await api('PUT','/api/courses/'+id,{code:document.getElementById('ec-code').value,name:document.getElementById('ec-n').value.trim(),credit:parseInt(document.getElementById('ec-cr').value),type:document.getElementById('ec-t').value,classroom:document.getElementById('ec-r').value,instructor:document.getElementById('ec-i').value});const c=DB.courses.find(x=>x.id===id);c.code=document.getElementById('ec-code').value;c.name=document.getElementById('ec-n').value.trim();c.credit=parseInt(document.getElementById('ec-cr').value);c.type=document.getElementById('ec-t').value;c.room=document.getElementById('ec-r').value;c.inst=document.getElementById('ec-i').value;closeModal();renderCourses();toast('Ders güncellendi');}
+  catch(e){toast(e.message,true);}
+}
+async function saveGrade(){
+  const cid=parseInt(document.getElementById('ng-c').value);
+  const v=parseFloat(document.getElementById('ng-v').value);
+  const f=parseFloat(document.getElementById('ng-f').value);
+  try{await api('POST','/api/grades',{course_id:cid,vize:isNaN(v)?null:v,final:isNaN(f)?null:f});if(!DB.grades[cid])DB.grades[cid]={vize:null,final:null};if(!isNaN(v))DB.grades[cid].vize=v;if(!isNaN(f))DB.grades[cid].final=f;closeModal();renderNotlar();toast('Notlar kaydedildi');}
+  catch(e){toast(e.message,true);}
+}
+async function saveEditAtt(id){
+  const a=DB.att.find(x=>x.id===id);
+  const cid=parseInt(document.getElementById('ea-c').value);
+  const date=document.getElementById('ea-d').value;
+  const status=document.getElementById('ea-g').classList.contains('on')?'Gitti':'Gitmedi';
+  const note=document.getElementById('ea-n').value;
+  try{await api('PUT','/api/attendance/'+id,{course_id:cid,date,status,note});a.cid=cid;a.date=date;a.status=status;a.note=note;closeModal();renderAttLog();toast('Güncellendi');}
+  catch(e){toast(e.message,true);}
+}
+
+/* ═══ INIT ══════════════════════════════════════════════════ */
 async function initApp(){
-  const user = JSON.parse(localStorage.getItem('user')||'{}');
-  const sbAv = document.querySelector('.sb-av');
-  const sbName = document.querySelector('.sb-name');
-  const sbId = document.querySelector('.sb-id');
-  if(sbAv && user.name) sbAv.textContent = user.name.charAt(0).toUpperCase();
-  if(sbName && user.name) sbName.textContent = user.name;
-  if(sbId && user.email) sbId.textContent = user.email;
-
-  document.getElementById('today-chip').textContent =
-    new Date().toLocaleDateString('tr-TR',{day:'2-digit',month:'long',year:'numeric'});
-
+  const user=JSON.parse(localStorage.getItem('user')||'{}');
+  const sbAv=document.querySelector('.sb-av');
+  const sbName=document.querySelector('.sb-name');
+  const sbId=document.querySelector('.sb-id');
+  if(sbAv&&user.name)sbAv.textContent=user.name.charAt(0).toUpperCase();
+  if(sbName&&user.name)sbName.textContent=user.name;
+  if(sbId&&user.email)sbId.textContent=user.email;
+  document.getElementById('today-chip').textContent=new Date().toLocaleDateString('tr-TR',{day:'2-digit',month:'long',year:'numeric'});
   await loadAllData();
-  curWeek = new Date();
+  curWeek=new Date();
   renderDash();
 }
 
-/* ── API-backed CRUD wrappers ── */
-// Override addAtt to use API
-const _origAddAtt = typeof addAtt !== 'undefined' ? addAtt : null;
-
-async function addAtt(){
-  const cid = parseInt(document.getElementById('att-course').value);
-  const date = document.getElementById('att-date').value;
-  const note = document.getElementById('att-note').value;
-  if(!date){ toast('Tarih seçin!',true); return; }
-  try {
-    const rec = await api('POST','/api/attendance',{course_id:cid, date, status:attToggle, note});
-    DB.att.unshift({id:rec.id, cid:rec.course_id, date:rec.date, status:rec.status, note:rec.note||''});
-    document.getElementById('att-note').value='';
-    renderAttLog();
-    toast('Yoklama kaydedildi');
-  } catch(e){ toast(e.message, true); }
-}
-
-async function deleteAtt(id){
-  try {
-    await api('DELETE','/api/attendance/'+id);
-    DB.att = DB.att.filter(a=>a.id!==id);
-    renderAttLog();
-    toast('Kayıt silindi');
-  } catch(e){ toast(e.message, true); }
-}
-
-async function deleteCourse(id){
-  try {
-    await api('DELETE','/api/courses/'+id);
-    DB.courses = DB.courses.filter(c=>c.id!==id);
-    DB.att = DB.att.filter(a=>a.cid!==id);
-    delete DB.grades[id];
-    closeModal(); renderCourses(); toast('Ders silindi');
-  } catch(e){ toast(e.message, true); }
-}
-
-async function saveCourse(){
-  const name = document.getElementById('nc-n').value.trim();
-  if(!name){ toast('Ders adı gerekli!',true); return; }
-  try {
-    const c = await api('POST','/api/courses',{
-      code:document.getElementById('nc-code').value,
-      name, credit:parseInt(document.getElementById('nc-cr').value)||3,
-      type:document.getElementById('nc-t').value,
-      classroom:document.getElementById('nc-r').value,
-      instructor:document.getElementById('nc-i').value
-    });
-    DB.courses.push({id:c.id,code:c.code,name:c.name,credit:c.credit,type:c.type,inst:c.instructor,room:c.classroom});
-    closeModal(); renderCourses(); toast('Ders eklendi');
-  } catch(e){ toast(e.message, true); }
-}
-
-async function updateCourse(id){
-  try {
-    await api('PUT','/api/courses/'+id,{
-      code:document.getElementById('ec-code').value,
-      name:document.getElementById('ec-n').value.trim(),
-      credit:parseInt(document.getElementById('ec-cr').value),
-      type:document.getElementById('ec-t').value,
-      classroom:document.getElementById('ec-r').value,
-      instructor:document.getElementById('ec-i').value
-    });
-    const c = DB.courses.find(x=>x.id===id);
-    c.code=document.getElementById('ec-code').value;
-    c.name=document.getElementById('ec-n').value.trim();
-    c.credit=parseInt(document.getElementById('ec-cr').value);
-    c.type=document.getElementById('ec-t').value;
-    c.room=document.getElementById('ec-r').value;
-    c.inst=document.getElementById('ec-i').value;
-    closeModal(); renderCourses(); toast('Ders güncellendi');
-  } catch(e){ toast(e.message, true); }
-}
-
-async function saveGrade(){
-  const cid = parseInt(document.getElementById('ng-c').value);
-  const v = parseFloat(document.getElementById('ng-v').value);
-  const f = parseFloat(document.getElementById('ng-f').value);
-  try {
-    await api('POST','/api/grades',{course_id:cid, vize:isNaN(v)?null:v, final:isNaN(f)?null:f});
-    if(!DB.grades[cid]) DB.grades[cid]={vize:null,final:null};
-    if(!isNaN(v)) DB.grades[cid].vize=v;
-    if(!isNaN(f)) DB.grades[cid].final=f;
-    closeModal(); renderNotlar(); toast('Notlar kaydedildi');
-  } catch(e){ toast(e.message, true); }
-}
-
-async function saveEditAtt(id){
-  const a = DB.att.find(x=>x.id===id);
-  const cid = parseInt(document.getElementById('ea-c').value);
-  const date = document.getElementById('ea-d').value;
-  const status = document.getElementById('ea-g').classList.contains('on')?'Gitti':'Gitmedi';
-  const note = document.getElementById('ea-n').value;
-  try {
-    await api('PUT','/api/attendance/'+id,{course_id:cid, date, status, note});
-    a.cid=cid; a.date=date; a.status=status; a.note=note;
-    closeModal(); renderAttLog(); toast('Güncellendi');
-  } catch(e){ toast(e.message, true); }
-}
-
-/* ── CHECK AUTH ON LOAD ─────────────────────── */
 checkResetPage();
-const savedToken = localStorage.getItem('token');
-if(savedToken && window.location.pathname !== '/reset-password'){
-  // Verify token with server
-  fetch('/api/me',{headers:{'Authorization':'Bearer '+savedToken}})
-    .then(r=>{
-      if(r.ok) return r.json();
-      throw new Error('invalid');
-    })
-    .then(user=>{
-      localStorage.setItem('user', JSON.stringify(user));
-      document.getElementById('auth-wrap').classList.add('hidden');
-      stopCanvas();
-      initApp();
-    })
-    .catch(()=>{
-      localStorage.removeItem('token');
-      localStorage.removeItem('user');
-    });
+const _tok=localStorage.getItem('token');
+if(_tok&&window.location.pathname!=='/reset-password'){
+  fetch('/api/me',{headers:{'Authorization':'Bearer '+_tok}})
+    .then(r=>{if(r.ok)return r.json();throw new Error('invalid');})
+    .then(user=>{localStorage.setItem('user',JSON.stringify(user));document.getElementById('auth-wrap').classList.add('hidden');stopCanvas();initApp();})
+    .catch(()=>{localStorage.removeItem('token');localStorage.removeItem('user');});
 }
 
 </script>
